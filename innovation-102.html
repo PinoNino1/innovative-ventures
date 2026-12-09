@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DBN INNOVATE360 (Version 11) | Multi-Pathway Credit & Development Impact Workbench</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            dbnNavy: '#0F2537',
+            dbnNavyDark: '#091824',
+            dbnGreen: '#0D6E4E',
+            dbnGreenLight: '#108A62',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Exact Workbook Visual Conventions: Blue Editable Input vs Green Calculated Formula vs Audited Actual */
+    .cell-blue-input {
+      background-color: #EFF6FF;
+      border: 1.5px solid #1D4ED8;
+      color: #1E3A8A;
+      font-weight: 700;
+    }
+    .cell-blue-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+      background-color: #FFFFFF;
+    }
+    .cell-green-calc {
+      background-color: #ECFDF5;
+      border: 1px solid #047857;
+      color: #065F46;
+      font-weight: 700;
+    }
+    .cell-audited-actual {
+      background-color: #F0FDF4;
+      border: 1px solid #15803D;
+      color: #14532D;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .print-expand { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Persistent Prototype Governance Banner -->
+  <div class="bg-[#091824] text-amber-100 border-b border-amber-500/40 px-4 py-2 text-xs font-medium flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-extrabold uppercase text-[10px] tracking-wider shrink-0">Governance Guardrail</span>
+      <span>PROTOTYPE DECISION-SUPPORT &amp; ROUTING TOOL | Numerical scenarios are illustrative unless explicitly tagged <strong class="text-emerald-300">AUDITED ACTUAL</strong>. Not DBN policy, a credit rating, or an approval.</span>
+    </div>
+    <div class="font-mono text-[11px] text-slate-400 hidden xl:block">DBN INNOVATE360 • VERSION 11 (22 WORKBOOK SHEETS)</div>
+  </div>
+
+  <!-- Executive Header & Cell Legend & Scenario Controls -->
+  <header class="bg-[#0F2537] text-white shadow-lg sticky top-0 z-30 border-b border-slate-700/80">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0D6E4E] to-emerald-500 flex items-center justify-center shadow-inner border border-emerald-300/30 shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">DBN INNOVATE360 <span class="text-emerald-400 font-semibold">(Version 11)</span></h1>
+              <span class="px-2 py-0.5 rounded bg-white/10 text-slate-200 text-[10px] font-bold uppercase tracking-wider border border-white/15">Multi-Pathway Credit &amp; Impact Workbench</span>
+            </div>
+            <!-- Workbook Cell Convention Legend -->
+            <div class="flex flex-wrap items-center gap-3 mt-1.5 text-[11px]">
+              <span class="inline-flex items-center gap-1.5 text-slate-300">
+                <span class="w-3 h-3 rounded-xs bg-[#EFF6FF] border border-[#1D4ED8] inline-block"></span>
+                <span>Blue = Editable Input</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-slate-300">
+                <span class="w-3 h-3 rounded-xs bg-[#ECFDF5] border border-[#047857] inline-block"></span>
+                <span>Green = Calculated Formula</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
+                <span class="px-1.5 py-0.2 rounded bg-emerald-900/80 border border-emerald-400/50 text-[9px] uppercase">Audited Actual</span>
+                <span>FY2024 Financial Statements</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Scenario Presets & Export Controls -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <div class="flex items-center gap-1.5 bg-white/5 border border-white/15 rounded-xl px-2.5 py-1.5">
+            <label for="scenario-selector" class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 whitespace-nowrap">Demo Scenario:</label>
+            <select id="scenario-selector" onchange="applyScenarioPreset(this.value)" class="bg-[#091824] text-white text-xs font-semibold rounded-lg px-2.5 py-1 border border-slate-600 focus:border-emerald-400 outline-none cursor-pointer">
+              <option value="default">1. Default Workbook State (V11 Baseline)</option>
+              <option value="verify_all">2. Demo: Verify All Evidence (Pending &rarr; Ready)</option>
+              <option value="arzikin_blank_cfads">3. Demo: Arzikin Blank CFADS (Test Guardrail)</option>
+              <option value="railsbridge_restructured">4. Demo: RailsBridge Restructured Debt (₦55M DS)</option>
+            </select>
+          </div>
+
+          <button onclick="openExportModal()" class="px-3.5 py-2 rounded-xl bg-[#0D6E4E] hover:bg-emerald-600 text-white text-xs font-bold border border-emerald-400/30 shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+            Export JSON / Print Brief
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary 6-Module Navigation Rail -->
+      <nav id="primary-module-nav" class="mt-3.5 pt-2.5 border-t border-slate-700/80 flex items-center gap-1.5 overflow-x-auto pb-1 no-print">
+        <!-- Rendered dynamically by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Secondary Sub-Tab Strip (For Active Module) -->
+  <div id="secondary-subtab-bar" class="bg-white border-b border-slate-200 shadow-2xs no-print">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div id="subtab-buttons" class="flex flex-wrap items-center gap-1.5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+      <div id="active-sheets-badge" class="text-[11px] font-mono text-slate-500">
+        <!-- Shows corresponding Excel sheet names -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main id="main-workspace" class="max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6 print-expand">
+    <!-- Rendered dynamically by JS -->
+  </main>
+
+  <!-- Export JSON / Print Executive Brief Modal -->
+  <div id="export-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 bg-[#0F2537] text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">Export Executive Brief &amp; Version 11 Model Payload</h3>
+          <p class="text-xs text-slate-300">Snapshot of all 3 Pathways, Audited Actuals, Governance Spine &amp; Continuous Monitoring</p>
+        </div>
+        <button onclick="closeExportModal()" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950">
+          <strong>Governance Guardrail:</strong> Numerical scenarios are illustrative unless explicitly tagged <strong>AUDITED ACTUAL</strong>. Not DBN policy, a credit rating, or an approval.
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Structured JSON Assessment Snapshot</span>
+            <span id="copy-status" class="text-xs font-bold text-emerald-700 hidden">Copied to clipboard!</span>
+          </div>
+          <textarea id="export-json-textarea" readonly rows="13" class="w-full font-mono text-xs bg-slate-900 text-emerald-300 p-4 rounded-xl border border-slate-700 focus:outline-none"></textarea>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
+        <button onclick="copyExportJson()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition cursor-pointer">
+          Copy JSON Payload
+        </button>
+        <button onclick="printExecutiveBrief()" class="px-4 py-2 rounded-xl bg-[#0D6E4E] hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+          Print / Save PDF Brief
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-[#0F2537] text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-xs font-bold">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-text">Updated</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MODULE & 22-SHEET ARCHITECTURE MAP
+    // =========================================================================
+    const MODULES = [
+      {
+        id: 'mod1',
+        label: '1. Executive Demo Dashboard',
+        short: 'Demo & Comparison',
+        subtabs: [
+          { id: 'demo_dashboard', label: 'DEMO DASHBOARD (3-Pathway Matrix)', sheets: 'DEMO DASHBOARD • Executive Summary' },
+          { id: 'gates_impact_matrix', label: 'Credit Gates & Impact Matrix', sheets: 'Credit Gates • Impact Matrix' },
+          { id: 'intervention360', label: 'Intervention360 Routing', sheets: 'Intervention360' }
+        ]
+      },
+      {
+        id: 'mod2',
+        label: '2. Aggregator Pathway (Arzikin Noma)',
+        short: 'Aggregator360',
+        subtabs: [
+          { id: 'aggregator360', label: 'Aggregator360 Underwriting', sheets: 'Aggregator360' },
+          { id: 'arzikin_actuals', label: 'ARZIKIN 2024 AUDITED ACTUALS', sheets: 'ARZIKIN 2024 ACTUALS' },
+          { id: 'aggregator_impact', label: 'AGGREGATOR IMPACT Scorecard', sheets: 'AGGREGATOR IMPACT' }
+        ]
+      },
+      {
+        id: 'mod3',
+        label: '3. Digital Lender (Sycamore NG)',
+        short: 'Lender360',
+        subtabs: [
+          { id: 'lender360', label: 'Lender360 Portfolio & Coverage', sheets: 'Lender360' }
+        ]
+      },
+      {
+        id: 'mod4',
+        label: '4. Payment Infra (RailsBridge)',
+        short: 'Payments360',
+        subtabs: [
+          { id: 'payments360', label: 'Payments360 & Fintech360', sheets: 'Payments360 • Fintech360' }
+        ]
+      },
+      {
+        id: 'mod5',
+        label: '5. Core Governance Spine (8 Steps)',
+        short: 'Governance Spine',
+        subtabs: [
+          { id: 'spine_overview', label: 'START & Venture Profile (01)', sheets: 'START • Venture Profile' },
+          { id: 'spine_gate_risk', label: 'Eligibility Gate (02) & Risk360 (03)', sheets: 'Eligibility Gate • Risk360' },
+          { id: 'spine_structure', label: 'Structure360 (04)', sheets: 'Structure360' },
+          { id: 'spine_impact', label: 'Impact360 (05) & ImpactTrace (06)', sheets: 'Impact360 • ImpactTrace' },
+          { id: 'spine_decision', label: 'Decision360 & Monitoring (07)', sheets: 'Decision360' }
+        ]
+      },
+      {
+        id: 'mod6',
+        label: '6. Reference Library',
+        short: 'Glossary & Guide',
+        subtabs: [
+          { id: 'glossary', label: 'GLOSSARY & DECISIONS (23 Terms)', sheets: 'GLOSSARY & DECISIONS' },
+          { id: 'risk_comparison', label: 'RISK MODEL COMPARISON', sheets: 'RISK MODEL COMPARISON' },
+          { id: 'model_guide', label: 'MODEL GUIDE (All 22 Sheets)', sheets: 'MODEL GUIDE' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. COMPLETE VERSION 11 WORKBOOK DATA MODEL
+    // =========================================================================
+    function createInitialState() {
+      return {
+        activeModule: 'mod1',
+        activeSubtab: 'demo_dashboard',
+        activeScenario: 'default',
+        glossarySearch: '',
+
+        // --- PATHWAY A: ARZIKIN NOMA (AGGREGATOR) ---
+        arzikinActuals: [
+          { id: 'aa1', section: 'Income Statement', item: 'Turnover / Revenue', fy2024: 10587505231, fy2023: 2457054572, source: 'Audited accounts p9', note: 'Strong top-line scale across maize, soya, rice & sesame aggregation' },
+          { id: 'aa2', section: 'Income Statement', item: 'Cost of Sales', fy2024: 7250623084, fy2023: 1711044314, source: 'Audited accounts p9', note: 'Direct commodity procurement & primary logistics' },
+          { id: 'aa3', section: 'Income Statement', item: 'Gross Profit', fy2024: 3336882147, fy2023: 746010258, source: 'Audited accounts p9', note: 'Computed: Turnover minus Cost of Sales' },
+          { id: 'aa4', section: 'Income Statement', item: 'Operating Expenses (Admin & Selling)', fy2024: 117349881, fy2023: 138477604, source: 'Audited accounts p9', note: 'Lean corporate overhead relative to commodity turnover' },
+          { id: 'aa5', section: 'Income Statement', item: 'Operating Profit (PBIT)', fy2024: 3219532266, fy2023: 607532654, source: 'Audited accounts p9', note: 'Earnings before bank interest and tax' },
+          { id: 'aa6', section: 'Income Statement', item: 'Finance Costs / Bank Interest', fy2024: 646608300, fy2023: 120415615, source: 'Audited accounts p9', note: 'Historical interest expense on working capital lines' },
+          { id: 'aa7', section: 'Income Statement', item: 'Profit Before Tax (PBT)', fy2024: 2572923966, fy2023: 487117039, source: 'Audited accounts p9', note: 'Audited pre-tax accounting profit' },
+          { id: 'aa8', section: 'Income Statement', item: 'Profit After Tax (PAT)', fy2024: 1775317537, fy2023: 336110757, source: 'Audited accounts p9', note: 'Audited net accounting profit' },
+          { id: 'aa9', section: 'Balance Sheet', item: 'Property, Plant & Equipment (PPE)', fy2024: 1842650110, fy2023: 912440200, source: 'Audited accounts p10', note: 'Warehouses, aggregation centers & processing equipment' },
+          { id: 'aa10', section: 'Balance Sheet', item: 'Inventories (Grain & Inputs)', fy2024: 4890125400, fy2023: 1120450000, source: 'Audited accounts p10', note: 'Seasonal inventory build driving working capital absorption' },
+          { id: 'aa11', section: 'Balance Sheet', item: 'Trade & Other Receivables', fy2024: 3612480900, fy2023: 845120300, source: 'Audited accounts p10', note: 'Institutional offtaker receivables & farmer input advances' },
+          { id: 'aa12', section: 'Balance Sheet', item: 'Cash & Cash Equivalents', fy2024: 418920150, fy2023: 194310500, source: 'Audited accounts p10', note: 'Year-end liquidity balance' },
+          { id: 'aa13', section: 'Balance Sheet', item: 'Total Assets', fy2024: 10764176560, fy2023: 3072321000, source: 'Audited accounts p10', note: 'Total audited asset base' },
+          { id: 'aa14', section: 'Balance Sheet', item: 'Total Borrowings (Short & Long Term)', fy2024: 5412890000, fy2023: 1420500000, source: 'Audited accounts p10', note: 'Existing commercial bank & trade facilities' },
+          { id: 'aa15', section: 'Balance Sheet', item: 'Total Shareholders Equity', fy2024: 3645120400, fy2023: 1185400200, source: 'Audited accounts p10', note: 'Share capital & retained earnings' },
+          { id: 'aa16', section: 'Cash Flow Statement', item: 'Net Cash from Operating Activities (OCF)', fy2024: -3463621716, fy2023: -412850120, source: 'Audited accounts p12', note: 'Negative due to rapid inventory & receivable expansion; requires ring-fenced facility CFADS' },
+          { id: 'aa17', section: 'Cash Flow Statement', item: 'Capital Expenditure (CapEx)', fy2024: -985420000, fy2023: -340120000, source: 'Audited accounts p12', note: 'Warehouse & logistics expansion' },
+        ],
+        aggregator360: {
+          borrowerName: 'Arzikin Noma Limited',
+          sector: 'Agribusiness / Commodity Aggregation',
+          proposedFacility: 2000000000,       // Blue Input: ₦2.0B
+          projectedFacilityCfads: 900000000,  // Blue Input: ₦900M (can be cleared to null/0 to test NOT YET CALCULABLE)
+          downsideHaircutPct: 20,             // Blue Input: 20%
+          annualDebtService: 500000000,       // Blue Input: ₦500M
+          evidenceChecks: [
+            { id: 'ag_e1', label: 'Offtake contracts & buyer concentration verified', status: 'Pending' },
+            { id: 'ag_e2', label: 'Farmer / crop ledger & seasonal repayment history verified', status: 'Pending' },
+            { id: 'ag_e3', label: 'Collateral, warehouse receipts / guarantee validated', status: 'Pending' },
+          ]
+        },
+        aggregatorImpact: {
+          // Section A: 11 Scale, Reach & Inclusion Indicators
+          scaleIndicators: [
+            { id: 'si1', label: 'Unique active smallholder farmers reached', value: 15000, unit: 'farmers', status: 'Pending' },
+            { id: 'si2', label: 'Women smallholder farmers reached', value: 6100, unit: 'farmers', status: 'Pending' },
+            { id: 'si3', label: 'Women farmer participation share (%)', value: null, isFormula: true, unit: '%', status: 'Auto' },
+            { id: 'si4', label: 'Youth smallholder farmers reached (18–35 yrs)', value: 4800, unit: 'farmers', status: 'Pending' },
+            { id: 'si5', label: 'Core value-chain crops supported', value: 6, unit: 'crops', status: 'Pending' },
+            { id: 'si6', label: 'Total cultivated hectares under aggregation', value: 22000, unit: 'hectares', status: 'Pending' },
+            { id: 'si7', label: 'Nigerian states with active aggregation hubs', value: 12, unit: 'states', status: 'Pending' },
+            { id: 'si8', label: 'Institutional & development partnerships', value: 5, unit: 'partners', status: 'Pending' },
+            { id: 'si9', label: 'Active or completed donor/DFI projects', value: 4, unit: 'projects', status: 'Pending' },
+            { id: 'si10', label: 'Rural farming communities covered', value: 160, unit: 'communities', status: 'Pending' },
+            { id: 'si11', label: 'Season-over-season farmer retention rate (%)', value: 81, unit: '%', status: 'Pending' },
+          ],
+          // Section B: Project & Partnership Register
+          projects: [
+            { id: 'pr1', partner: 'AGRA (Alliance for a Green Revolution in Africa)', scope: 'Smallholder input access & aggregation hub strengthening', farmers: 5200, status: 'Pending' },
+            { id: 'pr2', partner: 'Mercy Corps', scope: 'Rural financial inclusion & women-led cooperative market linkage', farmers: 3800, status: 'Pending' },
+            { id: 'pr3', partner: 'IFAD (International Fund for Agricultural Development)', scope: 'Value-chain climate resilience & post-harvest loss reduction', farmers: 4100, status: 'Pending' },
+            { id: 'pr4', partner: 'Custom / Additional Project Slot 4', scope: 'Enter partner program description', farmers: 0, status: 'Not verified' },
+            { id: 'pr5', partner: 'Custom / Additional Project Slot 5', scope: 'Enter partner program description', farmers: 0, status: 'Not verified' },
+            { id: 'pr6', partner: 'Custom / Additional Project Slot 6', scope: 'Enter partner program description', farmers: 0, status: 'Not verified' },
+          ],
+          // Section C: 13 Value-Chain Participation Functions (Max 39 pts)
+          valueChainFunctions: [
+            { id: 'vc1', name: 'Input financing (seeds, fertilizer, crop protection)', active: 'Yes', verified: 'Pending', level: 3 },
+            { id: 'vc2', name: 'Agronomic extension & Good Agricultural Practices (GAP)', active: 'Yes', verified: 'Pending', level: 2 },
+            { id: 'vc3', name: 'Mechanization & land preparation services', active: 'Yes', verified: 'Pending', level: 2 },
+            { id: 'vc4', name: 'Primary village-level commodity aggregation', active: 'Yes', verified: 'Pending', level: 3 },
+            { id: 'vc5', name: 'Quality grading, moisture testing & standardization', active: 'Yes', verified: 'Pending', level: 2 },
+            { id: 'vc6', name: 'Warehousing & hermetic post-harvest storage', active: 'Yes', verified: 'Pending', level: 3 },
+            { id: 'vc7', name: 'Primary processing & value addition', active: 'Yes', verified: 'Pending', level: 2 },
+            { id: 'vc8', name: 'Guaranteed institutional offtake & market linkage', active: 'Yes', verified: 'Pending', level: 3 },
+            { id: 'vc9', name: 'Digital farmer profiling & traceability records', active: 'Yes', verified: 'Pending', level: 2 },
+            { id: 'vc10', name: 'Crop insurance & weather-index risk bundling', active: 'Yes', verified: 'Pending', level: 2 },
+            { id: 'vc11', name: 'Women & youth cooperative inclusion programs', active: 'Yes', verified: 'Pending', level: 3 },
+            { id: 'vc12', name: 'Climate-smart & regenerative agriculture practices', active: 'Yes', verified: 'Pending', level: 2 },
+            { id: 'vc13', name: 'Community development & rural infrastructure projects', active: 'Yes', verified: 'Pending', level: 2 },
+          ]
+        },
+
+        // --- PATHWAY B: SYCAMORE NG (DIGITAL LENDER) ---
+        lender360: {
+          lenderName: 'Sycamore NG (Illustrative Digital Lender)',
+          referenceFacilityBaseline: 870000000,   // Reference denominator for proportional debt service scaling
+          referenceDebtServiceBaseline: 720000000, // ₦720M at ₦870M -> scales proportionally to ₦413.79M at ₦500M
+          requestedFunding: 500000000,             // Blue Input: ₦500M
+          grossLoanBook: 13440000000,              // Blue Input: ₦13.44B
+          par30Pct: 8.5,                           // Blue Input: 8.5%
+          npl90Pct: 4.8,                           // Blue Input: 4.8%
+          annualInterestFeeIncome: 6080000000,     // Blue Input: ₦6.08B
+          annualEclProvision: 1200000000,          // Blue Input: ₦1.20B
+          fundingAndOpex: 3950000000,              // Blue Input: ₦3.95B
+          downsideLossUpliftPct: 35,               // Blue Input: 35% stress uplift on ECL
+          evidenceGates: [
+            { id: 'ln_e1', label: 'Loan tape, vintage cohorts & PAR30/NPL90 independently verified', status: 'Pending' },
+            { id: 'ln_e2', label: 'MSME borrower end-use & on-lending additionality verified', status: 'Pending' },
+            { id: 'ln_e3', label: 'CBN / FCCPC lending license & regulatory eligibility confirmed', status: 'Pending' },
+          ]
+        },
+
+        // --- PATHWAY C: RAILSBRIDGE PAYMENTS (PAYMENT INFRASTRUCTURE) ---
+        payments360: {
+          companyName: 'RailsBridge Payments (Illustrative Infrastructure)',
+          requestedFinancing: 750000000,    // Blue Input: ₦750M
+          annualGpv: 12000000000,           // Blue Input: ₦12.0B (NOT borrower revenue!)
+          netFeeRevenue: 480000000,         // Blue Input: ₦480M (4.00% take rate)
+          annualEbitda: 110000000,          // Blue Input: ₦110M
+          annualCads: 80000000,             // Blue Input: ₦80M
+          scheduledDebtService: 95000000,   // Blue Input: ₦95M -> Base DSCR = 0.84x
+          downsideHaircutPct: 20,           // Blue Input: 20% -> Stressed CADS = ₦64M -> Stressed DSCR = 0.67x
+          paymentSuccessRate: 96.5,
+          platformUptime: 99.7,
+          activeMsmeMerchants: 8500,
+          msmeRetention12m: 78.0,
+          settlementExceptionRate: 1.2,
+          fraudLossRate: 0.04,
+          top10MerchantConcentration: 41.0,
+          regulatoryPermissions: 'Pending',
+          cybersecurityReview: 'Pending',
+          settlementControls: 'Pending'
+        },
+
+        // --- CORE GOVERNANCE SPINE (8-STEP WORKFLOW) ---
+        spine: {
+          ventureProfile: {
+            applicant: 'RailsBridge Payments (fictional)',
+            sector: 'Financial technology',
+            businessModel: 'Payment infrastructure',
+            operatingHistoryYears: 5,
+            enterprisePartners: 12,
+            potentialFacilityType: 'Corporate technology infrastructure term loan',
+            revenueSource: 'Merchant service fees / subscription revenue',
+            useOfProceeds: 'Payment infrastructure, merchant onboarding and cybersecurity',
+            pathway: 'Payment Enabler',
+            validationChecklist: [
+              { id: 'vp1', label: 'Financial statements and cash flow audited/verified', status: 'Pending' },
+              { id: 'vp2', label: 'Merchant / transaction logs independently reconciled', status: 'Pending' },
+              { id: 'vp3', label: 'Merchant classification and unique IDs verified', status: 'Pending' },
+              { id: 'vp4', label: 'Regulatory and cybersecurity evidence verified', status: 'Pending' },
+              { id: 'vp5', label: 'Financing use of proceeds and additionality validated', status: 'Pending' },
+            ]
+          },
+          eligibilityGates: [
+            { id: 'eg1', label: 'Mandate / applicant eligibility confirmed', status: 'Pending' },
+            { id: 'eg2', label: 'Permitted financing channel / structure confirmed', status: 'Pending' },
+            { id: 'eg3', label: 'Regulatory and licensing requirements satisfied', status: 'Pending' },
+            { id: 'eg4', label: 'KYC, AML and sanctions checks completed', status: 'Pending' },
+            { id: 'eg5', label: 'Environmental & social screening completed', status: 'Pending' },
+            { id: 'eg6', label: 'Minimum documentation / evidence verified', status: 'Pending' },
+            { id: 'eg7', label: 'Credit policy and risk appetite alignment confirmed', status: 'Pending' },
+          ],
+          risk360: {
+            dimensions: [
+              { id: 'rk1', name: 'Corporate financial / debt service capacity', weight: 0.30, rating: 3, evidence: 'Pending' },
+              { id: 'rk2', name: 'Net fee revenue and merchant unit economics', weight: 0.25, rating: 4, evidence: 'Pending' },
+              { id: 'rk3', name: 'Platform resilience and merchant concentration', weight: 0.20, rating: 3, evidence: 'Pending' },
+              { id: 'rk4', name: 'Regulatory, governance and fraud controls', weight: 0.15, rating: 3, evidence: 'Pending' },
+              { id: 'rk5', name: 'Verified MSME ecosystem outcomes', weight: 0.10, rating: 4, evidence: 'Pending' },
+            ],
+            mitigants: [
+              { id: 'mt1', risk: 'Settlement / safeguarding risk', mitigant: 'Validate settlement arrangements, safeguarding and daily reconciliations', status: 'Open' },
+              { id: 'mt2', risk: 'Regulatory and cybersecurity risk', mitigant: 'Review CBN/SEC licensing, operational resilience and incident controls', status: 'Open' },
+              { id: 'mt3', risk: 'Merchant concentration and churn', mitigant: 'Segment merchant base, monitor 12m retention and top-10 concentration', status: 'Open' },
+              { id: 'mt4', risk: 'Revenue and cash conversion gap', mitigant: 'Distinguish GPV from net fee revenue; enforce minimum DSCR covenant', status: 'Open' },
+              { id: 'mt5', risk: 'Data / impact attribution inflation', mitigant: 'Enforce unique merchant IDs and counterfactual cohort evidence', status: 'Open' },
+            ]
+          },
+          structure360: {
+            indicativeTenor: 'Match tenor to corporate free cash flow and asset life (36–48 months)',
+            disbursementControl: 'Milestone / invoice-linked infrastructure expenditure',
+            collectionControl: 'Verified corporate revenue collections; strictly ring-fenced from merchant settlement funds',
+            keyExposureControls: 'Minimum DSCR, liquidity reserve, fraud rate, uptime and regulatory covenants',
+            termSheetChecks: [
+              { id: 'ts1', label: 'Independent cash-flow and DSCR validation completed', status: 'Pending' },
+              { id: 'ts2', label: 'Regulatory permissions and settlement controls verified', status: 'Pending' },
+              { id: 'ts3', label: 'Security package and legal enforceability confirmed', status: 'Pending' },
+              { id: 'ts4', label: 'Platform cybersecurity and resilience audit completed', status: 'Pending' },
+              { id: 'ts5', label: 'Use of proceeds, impact baseline and additionality locked', status: 'Pending' },
+            ]
+          },
+          impact360: {
+            metrics: [
+              { id: 'im1', label: 'Active MSME merchants', baseline: 8500, target: 11000, synced: true },
+              { id: 'im2', label: 'Women-led MSME merchants', baseline: 1800, target: 2600 },
+              { id: 'im3', label: 'Youth-led MSME merchants', baseline: 2100, target: 3000 },
+              { id: 'im4', label: 'Merchants with verified digital records', baseline: 5000, target: 8000 },
+              { id: 'im5', label: 'Merchants with faster reconciliation', baseline: 0, target: 2000 },
+            ]
+          },
+          impactTrace: {
+            proposedIntervention: 'Corporate infrastructure financing',
+            purposeActivity: 'New merchant onboarding and payment reliability upgrades',
+            withoutDbnExpansion: 1200,
+            withDbnExpansion: 2500,
+            attributionEvidenceStatus: 'Pending',
+            counterfactualMethod: 'To be validated with investment plan and cohort comparison',
+            outcomeChain: [
+              { id: 'oc1', metric: 'Unique active MSME merchants', baseline: 8500, target: 11000, observed: 0, verified: 'Pending', source: 'Unique IDs / cohort evidence needed', syncIdx: 0 },
+              { id: 'oc2', metric: 'Women-led merchants', baseline: 1800, target: 2600, observed: 0, verified: 'Pending', source: 'Unique IDs / cohort evidence needed', syncIdx: 1 },
+              { id: 'oc3', metric: 'Youth-led merchants', baseline: 2100, target: 3000, observed: 0, verified: 'Pending', source: 'Unique IDs / cohort evidence needed', syncIdx: 2 },
+              { id: 'oc4', metric: 'Merchants with usable digital records', baseline: 5000, target: 8000, observed: 0, verified: 'Pending', source: 'Unique IDs / cohort evidence needed', syncIdx: 3 },
+              { id: 'oc5', metric: 'Merchants with improved settlement speed', baseline: 0, target: 2000, observed: 0, verified: 'Pending', source: 'Unique IDs / cohort evidence needed', syncIdx: 4 },
+              { id: 'oc6', metric: 'Merchants accessing new markets', baseline: 0, target: 600, observed: 0, verified: 'Pending', source: 'Unique IDs / cohort evidence needed' },
+              { id: 'oc7', metric: 'Merchants using records for credit application', baseline: 0, target: 300, observed: 0, verified: 'Pending', source: 'Unique IDs / cohort evidence needed' },
+            ]
+          },
+          // Decision360 Continuous Monitoring & External Verification
+          monitoring: {
+            frequency: 'Monthly',
+            covenantStatus: 'Pending', // Normal / Pending / Alert
+            settlementStatus: 'Pending',
+            parOrFraudStatus: 'Pending',
+            externalVerification: [
+              { id: 'ev1', label: 'CAC Corporate Registry & Beneficial Ownership Check', status: 'Pending' },
+              { id: 'ev2', label: 'CBN / Regulatory Licensing & Sanction List Screening', status: 'Pending' },
+              { id: 'ev3', label: 'Credit Bureau & Ecosystem Offtaker/Partner Reference Check', status: 'Pending' }
+            ]
+          }
+        }
+      };
+    }
+
+    let state = createInitialState();
+
+    // =========================================================================
+    // 3. REFERENCE DATA (GLOSSARY, RISK COMPARISON, 22-SHEET GUIDE)
+    // =========================================================================
+    const GLOSSARY_TERMS = [
+      { term: 'HOLD', category: 'Decision Routing', def: 'Assessment cannot advance to independent credit review because mandatory eligibility gates, minimum evidence verification, or facility cash-flow projections are missing or incomplete.' },
+      { term: 'PROMISING - VERIFY EVIDENCE', category: 'Decision Routing', def: 'Quantitative cash-flow coverage (Base and Stressed DSCR >= 1.0x) is sufficient under illustrative assumptions, but independent verification of contracts, loan tapes, or collateral remains open.' },
+      { term: 'READY FOR INDEPENDENT REVIEW', category: 'Decision Routing', def: 'All mandatory eligibility gates are cleared, stressed repayment coverage meets minimum threshold (>= 1.0x), and all required evidence items are marked Verified. Ready for formal DBN credit committee review.' },
+      { term: 'RESTRUCTURE / ALTERNATIVE', category: 'Decision Routing', def: 'Downside stressed repayment cover falls below 1.0x under requested terms. Facility size, tenor, amortization profile, or instrument (e.g., equity/venture debt/guarantee) must be restructured.' },
+      { term: 'DSCR (Debt Service Coverage Ratio)', category: 'Credit Metric', def: 'Cash Available for Debt Service (CFADS / CADS) divided by scheduled annual principal and interest payments. A DSCR below 1.00x indicates cash generation is insufficient to cover debt obligations.' },
+      { term: 'STRESSED DSCR', category: 'Credit Metric', def: 'CFADS after applying a downside haircut (e.g., 20% haircut) divided by scheduled annual debt service. Tests repayment resilience under revenue or margin compression.' },
+      { term: 'CFADS / CADS', category: 'Credit Metric', def: 'Cash Flow Available for Debt Service — actual operating cash generated by the borrower (or ring-fenced facility collections) after operating expenses and taxes, available to service debt.' },
+      { term: 'NOT YET CALCULABLE', category: 'Governance Guardrail', def: 'Displayed when Projected Facility CFADS is blank or zero. Prevents division-by-zero errors or false comfort from historical accounting profits when operating cash flow is negative.' },
+      { term: 'CASH-FLOW PROJECTION REQUIRED', category: 'Governance Guardrail', def: 'Routing output triggered when historical operating cash flow is negative (e.g., due to working capital build) and forward ring-fenced facility CFADS has not yet been entered.' },
+      { term: 'PAR30 (Portfolio at Risk > 30 Days)', category: 'Digital Lender Metric', def: 'Outstanding principal balance of all loans with installments more than 30 days past due, divided by total gross loan book.' },
+      { term: 'NPL90 (Non-Performing Loans > 90 Days)', category: 'Digital Lender Metric', def: 'Outstanding principal balance of loans more than 90 days past due, divided by total gross loan book.' },
+      { term: 'ECL (Expected Credit Loss)', category: 'Digital Lender Metric', def: 'IFRS 9 probability-weighted credit loss allowance recognized against the loan portfolio.' },
+      { term: 'GPV (Gross Payment Volume)', category: 'Payment Infra Metric', def: 'Total value of transactions processed across a payment platform. GPV is pass-through ecosystem volume and is NEVER borrower revenue.' },
+      { term: 'NET TAKE RATE', category: 'Payment Infra Metric', def: 'Annual Net Fee Revenue divided by Gross Payment Volume (GPV). Measures the actual fee margin retained by the payment infrastructure provider.' },
+      { term: 'SERVICE BREADTH SCORE (/100)', category: 'Aggregator Impact', def: 'Normalized 0–100 score derived from the 13 Value-Chain Participation Functions (Total Verified Points / 39 max points * 100).' },
+      { term: 'NOT YET VERIFIED (Impact)', category: 'Aggregator Impact', def: 'Displayed on the Aggregator Impact Scorecard when zero value-chain functions or scale metrics have been independently verified.' },
+      { term: 'STRONG ECOSYSTEM IMPACT', category: 'Aggregator Impact', def: 'Achieved when verified value-chain participation score reaches >= 26 / 39 points (>= 67/100) with verified smallholder reach.' },
+      { term: 'ADDITIONALITY / COUNTERFACTUAL', category: 'ImpactTrace', def: 'Net incremental MSME reach or outcome attributable to DBN financing, calculated as With-DBN Expansion minus Without-DBN Baseline Expansion.' },
+      { term: 'AUDITED ACTUAL', category: 'Data Integrity', def: 'Financial figure extracted directly from statutory audited financial statements (e.g., Arzikin Noma FY2024 Audited Accounts p9–p13), locked against accidental distortion.' },
+      { term: 'PROPORTIONAL DEBT SERVICE SCALING', category: 'Lender360 Logic', def: 'In Lender360, annual debt service scales linearly with requested funding relative to the reference facility baseline (₦720M * Requested / ₦870M).' },
+      { term: 'EVIDENCE COVERAGE (%)', category: 'Risk360', def: 'Percentage of the 5 Risk360 assessment dimensions that have supporting evidence marked Verified. Weighted indicator remains INCOMPLETE EVIDENCE until coverage reaches 100%.' },
+      { term: 'RING-FENCED COLLECTION CONTROL', category: 'Structure360', def: 'Contractual and account control ensuring debt service is collected strictly from verified corporate fee revenues or offtake proceeds, never commingled with merchant settlement funds.' },
+      { term: 'CONTINUOUS MONITORING ESCALATION', category: 'Decision360', def: 'Automated post-disbursement surveillance rule: any Alert status triggers IMMEDIATE ESCALATION; any Pending item flags REVIEW REQUIRED; all Normal clears NORMAL MONITORING.' }
+    ];
+
+    const RISK_MODEL_COMPARISON = [
+      { ref: 'Traditional Commercial Bank Corporate Scorecard', limitation: 'Relies heavily on historical fixed-asset collateral and static 3-year audited ratios; penalizes asset-light fintechs and misinterprets GPV.', response: 'Separates corporate debt-service cash flow (CADS/CFADS) from pass-through GPV and scores operational/cyber resilience alongside cash coverage.' },
+      { ref: 'Standard Venture Capital / Growth Equity Rubric', limitation: 'Prioritizes GMV/GPV growth and user acquisition without testing downside debt service coverage (DSCR) or ring-fenced cash conversion.', response: 'Enforces strict Stressed DSCR (>= 1.0x under 20% CFADS haircut or 35% ECL uplift) and routes <1.0x cases to RESTRUCTURE / ALTERNATIVE.' },
+      { ref: 'Unadjusted IFRS 9 / Microfinance CAMELS Model', limitation: 'Designed for deposit-taking banks; lacks pathway-specific logic for non-deposit digital lenders, commodity aggregators, and payment rails.', response: 'Dedicated pathway engines (Aggregator360, Lender360, Payments360) tailored to seasonal offtake, loan tape vintages, and net fee take rates.' },
+      { ref: 'Headline Reach / Gross Impact Counting', limitation: 'Counts total platform merchants or total GPV as development impact, inflating attribution and double-counting baseline users.', response: 'ImpactTrace enforces counterfactual subtraction (With-DBN minus Without-DBN) and requires unique deduplicated IDs before crediting outcomes.' },
+      { ref: 'Automated Black-Box Credit Scoring', limitation: 'Produces opaque numeric grades even when key regulatory licenses, loan tapes, or cash-flow projections are unverified.', response: 'Evidence-first gating: missing evidence forces HOLD / INCOMPLETE EVIDENCE / NOT YET CALCULABLE, preserving human credit committee authority.' }
+    ];
+
+    const ALL_22_SHEETS = [
+      { num: '01', name: 'DEMO DASHBOARD', module: 'Module 1', role: 'Executive multi-pathway comparison across Arzikin Noma, Sycamore NG, and RailsBridge Payments.' },
+      { num: '02', name: 'Executive Summary', module: 'Module 1', role: 'High-level synthesis of prototype capabilities, pathway routing outcomes, and governance principles.' },
+      { num: '03', name: 'Credit Gates', module: 'Module 1', role: 'Cross-pathway gate matrix comparing eligibility, DSCR stress, and evidence verification status.' },
+      { num: '04', name: 'Impact Matrix', module: 'Module 1', role: 'Cross-pathway comparison of smallholder farmer, MSME borrower, and merchant ecosystem impact.' },
+      { num: '05', name: 'Intervention360', module: 'Module 1', role: 'DFI instrument routing matrix mapping business models to debt, wholesale, guarantee, or technical assistance.' },
+      { num: '06', name: 'Aggregator360', module: 'Module 2', role: 'Commodity aggregator underwriting model combining FY2024 audited actuals with projected facility CFADS and 20% stress.' },
+      { num: '07', name: 'ARZIKIN 2024 ACTUALS', module: 'Module 2', role: 'Statutory FY2024 vs FY2023 audited financial statements (p9–p13) with gross margin, interest cover, and OCF warnings.' },
+      { num: '08', name: 'AGGREGATOR IMPACT', module: 'Module 2', role: '11 scale indicators, 6-row project register, and 13 value-chain functions (/39 pts & /100 breadth score).' },
+      { num: '09', name: 'Lender360', module: 'Module 3', role: 'Digital lender underwriting (Sycamore NG) with proportional debt service scaling, PAR30/NPL90, and 35% ECL stress.' },
+      { num: '10', name: 'Payments360', module: 'Module 4', role: 'Payment infrastructure underwriting (RailsBridge) separating ₦12B GPV from ₦480M net fee revenue and 0.67x stressed DSCR.' },
+      { num: '11', name: 'Fintech360', module: 'Module 4', role: 'Detailed operational resilience, uptime, settlement exception, fraud loss, and safeguarding verification module.' },
+      { num: '12', name: 'START', module: 'Module 5', role: 'Workflow entry guide and 5 non-negotiable DFI credit governance rules.' },
+      { num: '13', name: 'Venture Profile', module: 'Module 5', role: 'Applicant intake, INNOVATE360 pathway selection, and 5-item foundational data validation checklist.' },
+      { num: '14', name: 'Eligibility Gate', module: 'Module 5', role: '7 mandatory policy, licensing, KYC/AML, E&S, and risk appetite gates with strict BLOCKED/PENDING/CLEAR logic.' },
+      { num: '15', name: 'Risk360', module: 'Module 5', role: '5-dimension weighted risk evaluation (requires 100% verified evidence) and 5-row fintech risk mitigant register.' },
+      { num: '16', name: 'Structure360', module: 'Module 5', role: 'Indicative product mapping, ring-fenced collection/disbursement controls, and 5 term sheet prerequisites.' },
+      { num: '17', name: 'Impact360', module: 'Module 5', role: 'MSME development baseline vs. pilot target tracking across active, women-led, youth-led, and digital record cohorts.' },
+      { num: '18', name: 'ImpactTrace', module: 'Module 5', role: 'Counterfactual additionality calculator and 7-indicator MSME outcome evidence chain.' },
+      { num: '19', name: 'Decision360', module: 'Module 5', role: 'Executive readiness synthesis, continuous monthly monitoring escalation, external verification, and combined impact.' },
+      { num: '20', name: 'MODEL GUIDE', module: 'Module 6', role: 'Complete architectural map of all 22 sheets, color conventions, and formula dependencies.' },
+      { num: '21', name: 'GLOSSARY & DECISIONS', module: 'Module 6', role: 'Plain-language definitions of all 23 routing outcomes, credit metrics, and impact guardrails.' },
+      { num: '22', name: 'RISK MODEL COMPARISON', module: 'Module 6', role: 'Benchmarking INNOVATE360 against traditional commercial bank, VC, and headline-impact models.' }
+    ];
+
+    // =========================================================================
+    // 4. REACTIVE EXCEL FORMULA ENGINE (ALL 22 SHEETS)
+    // =========================================================================
+    function computeAllFormulas() {
+      // -----------------------------------------------------------------------
+      // A. ARZIKIN 2024 ACTUALS & AGGREGATOR360
+      // -----------------------------------------------------------------------
+      const turnover24 = state.arzikinActuals[0].fy2024; // 10,587,505,231
+      const cogs24 = state.arzikinActuals[1].fy2024;     // 7,250,623,084
+      const gp24 = turnover24 - cogs24;                  // 3,336,882,147
+      const pbit24 = state.arzikinActuals[4].fy2024;     // 3,219,532,266
+      const interest24 = state.arzikinActuals[5].fy2024; // 646,608,300
+      const ocf24 = state.arzikinActuals[15].fy2024;     // -3,463,621,716
+
+      const grossMargin24 = turnover24 > 0 ? (gp24 / turnover24) : 0; // 31.52%
+      const interestCover24 = interest24 > 0 ? (pbit24 / interest24) : 0; // 4.98x
+      const ocfToTurnover24 = turnover24 > 0 ? (ocf24 / turnover24) : 0; // -32.71%
+
+      const ag = state.aggregator360;
+      const agCfadsRaw = ag.projectedFacilityCfads;
+      const agHasCfads = agCfadsRaw !== null && agCfadsRaw !== '' && Number(agCfadsRaw) > 0;
+      const agCfads = agHasCfads ? Number(agCfadsRaw) : 0;
+      const agDs = Number(ag.annualDebtService) || 0;
+      const agHaircut = (Number(ag.downsideHaircutPct) || 0) / 100;
+
+      const agBaseDscr = (agHasCfads && agDs > 0) ? (agCfads / agDs) : null;
+      const agStressedCfads = agHasCfads ? (agCfads * (1 - agHaircut)) : null;
+      const agStressedDscr = (agHasCfads && agDs > 0) ? (agStressedCfads / agDs) : null;
+
+      const agVerifiedCount = ag.evidenceChecks.filter(c => c.status === 'Verified').length;
+      const agHasIssue = ag.evidenceChecks.some(c => c.status === 'Issue');
+
+      let agOutcome = 'PROMISING - VERIFY EVIDENCE';
+      let agWhy = 'Base (1.80x) and Stressed (1.44x) facility DSCR exceed 1.0x threshold, but independent verification of offtake contracts, farmer ledgers, and collateral remains pending.';
+      let agNextAction = 'Verify all 3 mandatory facility evidence checks and ring-fence seasonal offtake cash collections.';
+
+      if (!agHasCfads) {
+        agOutcome = 'CASH-FLOW PROJECTION REQUIRED';
+        agWhy = 'Historical FY2024 operating cash flow was negative (-₦3.46B) due to inventory/receivable build, and Projected Facility CFADS is blank/zero.';
+        agNextAction = 'Obtain ring-fenced facility cash-flow projection (CFADS) backed by confirmed institutional offtake contracts.';
+      } else if (agHasIssue) {
+        agOutcome = 'HOLD - EVIDENCE EXCEPTION';
+        agWhy = 'One or more mandatory aggregator evidence checks flagged an issue requiring resolution.';
+        agNextAction = 'Resolve flagged offtake, farmer data, or collateral exceptions prior to committee submission.';
+      } else if (agStressedDscr < 1.0) {
+        agOutcome = 'RESTRUCTURE / ALTERNATIVE';
+        agWhy = `Stressed DSCR (${agStressedDscr.toFixed(2)}x) falls below 1.00x under ${ag.downsideHaircutPct}% downside CFADS haircut.`;
+        agNextAction = 'Resize facility amount, extend tenor, or add partial credit guarantee to restore Stressed DSCR >= 1.00x.';
+      } else if (agVerifiedCount === ag.evidenceChecks.length) {
+        agOutcome = 'READY FOR INDEPENDENT REVIEW';
+        agWhy = `Base DSCR (${agBaseDscr.toFixed(2)}x) and Stressed DSCR (${agStressedDscr.toFixed(2)}x) exceed 1.00x with 100% (${agVerifiedCount}/3) evidence verified.`;
+        agNextAction = 'Submit package to DBN Independent Credit & Mandate Committees for formal underwriting.';
+      } else {
+        agWhy = `Base DSCR (${agBaseDscr.toFixed(2)}x) and Stressed DSCR (${agStressedDscr.toFixed(2)}x) exceed 1.00x, but ${3 - agVerifiedCount} of 3 evidence checks remain Pending.`;
+      }
+
+      // -----------------------------------------------------------------------
+      // B. AGGREGATOR IMPACT SCORECARD
+      // -----------------------------------------------------------------------
+      const ai = state.aggregatorImpact;
+      const uniqueFarmers = Number(ai.scaleIndicators[0].value) || 0;
+      const womenFarmers = Number(ai.scaleIndicators[1].value) || 0;
+      const womenSharePct = uniqueFarmers > 0 ? (womenFarmers / uniqueFarmers) * 100 : 0;
+      ai.scaleIndicators[2].value = Number(womenSharePct.toFixed(1));
+
+      const verifiedScaleCount = ai.scaleIndicators.filter(s => !s.isFormula && s.status === 'Verified').length;
+      const projectEvidenceCount = ai.projects.filter(p => p.status === 'Active verified' || p.status === 'Completed verified').length;
+
+      let vcTotalPoints = 0;
+      let vcVerifiedFunctionsCount = 0;
+      const vcRows = ai.valueChainFunctions.map(fn => {
+        const pts = (fn.active === 'Yes' && fn.verified === 'Verified') ? Number(fn.level) : 0;
+        if (fn.active === 'Yes' && fn.verified === 'Verified') vcVerifiedFunctionsCount++;
+        vcTotalPoints += pts;
+        return { ...fn, points: pts };
+      });
+      const vcMaxPoints = 39;
+      const serviceBreadthScore = Math.round((vcTotalPoints / vcMaxPoints) * 100);
+
+      let impactBand = 'NOT YET VERIFIED';
+      if (vcTotalPoints === 0) {
+        impactBand = 'NOT YET VERIFIED';
+      } else if (vcTotalPoints < 14) {
+        impactBand = 'BASIC';
+      } else if (vcTotalPoints < 26) {
+        impactBand = 'DEVELOPING';
+      } else {
+        impactBand = 'STRONG ECOSYSTEM IMPACT';
+      }
+
+      // Combined Aggregator Credit + Ecosystem Impact Decision
+      const agCombinedAssessment = `${agOutcome} | Impact: ${impactBand} (${vcTotalPoints}/${vcMaxPoints} pts)`;
+
+      // -----------------------------------------------------------------------
+      // C. LENDER360 (SYCAMORE NG)
+      // -----------------------------------------------------------------------
+      const ln = state.lender360;
+      const lnReq = Number(ln.requestedFunding) || 0;
+      const lnScaledDebtService = ln.referenceFacilityBaseline > 0
+        ? (ln.referenceDebtServiceBaseline * (lnReq / ln.referenceFacilityBaseline))
+        : 0;
+      const lnPreTaxEarnings = (Number(ln.annualInterestFeeIncome) || 0) - (Number(ln.annualEclProvision) || 0) - (Number(ln.fundingAndOpex) || 0);
+      const lnBaseCoverage = lnScaledDebtService > 0 ? (lnPreTaxEarnings / lnScaledDebtService) : 0;
+
+      const lnStressedEcl = (Number(ln.annualEclProvision) || 0) * (1 + ((Number(ln.downsideLossUpliftPct) || 0) / 100));
+      const lnStressedEarnings = (Number(ln.annualInterestFeeIncome) || 0) - lnStressedEcl - (Number(ln.fundingAndOpex) || 0);
+      const lnStressedCoverage = lnScaledDebtService > 0 ? (lnStressedEarnings / lnScaledDebtService) : 0;
+
+      const lnVerifiedCount = ln.evidenceGates.filter(g => g.status === 'Verified').length;
+      const lnHasIssue = ln.evidenceGates.some(g => g.status === 'Issue');
+
+      let lnOutcome = 'PROMISING - VERIFY EVIDENCE';
+      let lnWhy = `Base coverage (${lnBaseCoverage.toFixed(2)}x) and Stressed coverage (${lnStressedCoverage.toFixed(2)}x) exceed 1.00x under +${ln.downsideLossUpliftPct}% ECL stress, pending loan tape & end-use verification.`;
+      let lnNextAction = 'Verify loan tape cohorts, MSME on-lending end-use, and regulatory standing.';
+
+      if (lnHasIssue) {
+        lnOutcome = 'HOLD - EVIDENCE EXCEPTION';
+        lnWhy = 'One or more digital lender verification gates flagged an issue.';
+        lnNextAction = 'Resolve loan tape, end-use, or licensing exceptions before proceeding.';
+      } else if (lnStressedCoverage < 1.0) {
+        lnOutcome = 'RESTRUCTURE / ALTERNATIVE';
+        lnWhy = `Stressed coverage (${lnStressedCoverage.toFixed(2)}x) falls below 1.00x under +${ln.downsideLossUpliftPct}% ECL uplift.`;
+        lnNextAction = 'Reduce wholesale tranche size, tighten PAR30 triggers, or require first-loss credit enhancement.';
+      } else if (lnVerifiedCount === ln.evidenceGates.length) {
+        lnOutcome = 'READY FOR INDEPENDENT REVIEW';
+        lnWhy = `Base (${lnBaseCoverage.toFixed(2)}x) and Stressed (${lnStressedCoverage.toFixed(2)}x) coverage exceed 1.00x with all ${lnVerifiedCount}/3 evidence gates verified.`;
+        lnNextAction = 'Refer wholesale lending facility to DBN Independent Credit Committee.';
+      }
+
+      // -----------------------------------------------------------------------
+      // D. PAYMENTS360 & FINTECH360 (RAILSBRIDGE PAYMENTS)
+      // -----------------------------------------------------------------------
+      const pm = state.payments360;
+      const pmGpv = Number(pm.annualGpv) || 0;
+      const pmNetFee = Number(pm.netFeeRevenue) || 0;
+      const pmTakeRate = pmGpv > 0 ? (pmNetFee / pmGpv) : 0;
+      const pmCads = Number(pm.annualCads) || 0;
+      const pmDs = Number(pm.scheduledDebtService) || 0;
+      const pmHaircut = (Number(pm.downsideHaircutPct) || 0) / 100;
+
+      const pmBaseDscr = pmDs > 0 ? (pmCads / pmDs) : 0;
+      const pmStressedCads = pmCads * (1 - pmHaircut);
+      const pmStressedDscr = pmDs > 0 ? (pmStressedCads / pmDs) : 0;
+
+      const pmVerifiedControls = [pm.regulatoryPermissions, pm.cybersecurityReview, pm.settlementControls].filter(s => s === 'Verified').length;
+
+      let pmOutcome = 'RESTRUCTURE / ALTERNATIVE';
+      let pmWhy = `Downside repayment cover below 1.0x (Base DSCR ${pmBaseDscr.toFixed(2)}x; Stressed DSCR ${pmStressedDscr.toFixed(2)}x). High GPV (${formatShortNGN(pmGpv)}) does not offset corporate cash-flow shortfall.`;
+      let pmNextAction = 'Resize debt service / lengthen tenor, inject equity buffer, or route to venture debt / co-investment alternative.';
+
+      if (pmStressedDscr >= 1.0 && pmVerifiedControls === 3) {
+        pmOutcome = 'READY FOR INDEPENDENT REVIEW';
+        pmWhy = `Base DSCR (${pmBaseDscr.toFixed(2)}x) and Stressed DSCR (${pmStressedDscr.toFixed(2)}x) exceed 1.00x with all 3 regulatory/cyber/settlement controls verified.`;
+        pmNextAction = 'Refer restructured corporate infrastructure facility to DBN Independent Credit Committee.';
+      } else if (pmStressedDscr >= 1.0 && pmVerifiedControls < 3) {
+        pmOutcome = 'PROMISING - VERIFY EVIDENCE';
+        pmWhy = `Base DSCR (${pmBaseDscr.toFixed(2)}x) and Stressed DSCR (${pmStressedDscr.toFixed(2)}x) exceed 1.00x, but ${3 - pmVerifiedControls} operational/regulatory control checks remain Pending.`;
+        pmNextAction = 'Complete CBN licensing, cybersecurity audit, and settlement safeguarding verification.';
+      }
+
+      // -----------------------------------------------------------------------
+      // E. CORE GOVERNANCE SPINE (01 VENTURE -> 07 DECISION360)
+      // -----------------------------------------------------------------------
+      const sp = state.spine;
+      // Sync shared values cleanly
+      sp.impact360.metrics[0].baseline = Number(pm.activeMsmeMerchants) || 0;
+      sp.impactTrace.outcomeChain.forEach(row => {
+        if (typeof row.syncIdx === 'number' && sp.impact360.metrics[row.syncIdx]) {
+          row.baseline = Number(sp.impact360.metrics[row.syncIdx].baseline) || 0;
+          row.target = Number(sp.impact360.metrics[row.syncIdx].target) || 0;
+        }
+      });
+
+      const vpVerifiedCount = sp.ventureProfile.validationChecklist.filter(i => i.status === 'Verified').length;
+
+      const egYesCount = sp.eligibilityGates.filter(g => g.status === 'Yes').length;
+      const egNoCount = sp.eligibilityGates.filter(g => g.status === 'No').length;
+      let egResult = 'PENDING';
+      if (egNoCount > 0) egResult = 'BLOCKED';
+      else if (egYesCount === 7) egResult = 'CLEAR FOR ASSESSMENT';
+
+      let rkVerifiedCount = 0;
+      let rkWeightedSum = 0;
+      const rkRows = sp.risk360.dimensions.map(d => {
+        const isVer = d.evidence === 'Verified';
+        const contrib = isVer ? (d.weight * Number(d.rating)) : null;
+        if (isVer) {
+          rkVerifiedCount++;
+          rkWeightedSum += contrib;
+        }
+        return { ...d, contrib };
+      });
+      const rkCoveragePct = Math.round((rkVerifiedCount / 5) * 100);
+      const rkIndicator = rkVerifiedCount === 5 ? rkWeightedSum.toFixed(2) : 'INCOMPLETE EVIDENCE';
+
+      const pathLower = (sp.ventureProfile.pathway || '').toLowerCase();
+      let stIndicativeProduct = 'ON HOLD';
+      if (egResult === 'CLEAR FOR ASSESSMENT') {
+        if (pathLower.includes('payment')) stIndicativeProduct = 'Corporate infrastructure term financing (subject to review)';
+        else if (pathLower.includes('lender')) stIndicativeProduct = 'Wholesale / partner on-lending facility (subject to review)';
+        else if (pathLower.includes('aggregator')) stIndicativeProduct = 'Ring-fenced working capital / offtake facility';
+        else stIndicativeProduct = 'Cash-flow term financing (subject to review)';
+      }
+
+      let stDecisionStatus = 'STRUCTURE FOR INDEPENDENT REVIEW';
+      if (egResult !== 'CLEAR FOR ASSESSMENT') stDecisionStatus = 'STOP: ELIGIBILITY NOT CLEAR';
+      else if (rkVerifiedCount < 5) stDecisionStatus = 'HOLD: EVIDENCE INCOMPLETE';
+
+      const tsYesCount = sp.structure360.termSheetChecks.filter(c => c.status === 'Yes').length;
+
+      const imRows = sp.impact360.metrics.map(m => ({
+        ...m,
+        change: (Number(m.target) || 0) - (Number(m.baseline) || 0)
+      }));
+      const imGrowthPct = imRows[0].baseline > 0 ? ((imRows[0].target / imRows[0].baseline) - 1) * 100 : 0;
+
+      const itPotentialIncremental = Math.max(0, (Number(sp.impactTrace.withDbnExpansion) || 0) - (Number(sp.impactTrace.withoutDbnExpansion) || 0));
+      const itOutcomeRows = sp.impactTrace.outcomeChain.map(r => ({
+        ...r,
+        indicativeIncremental: r.verified === 'Yes' ? Math.max(0, (Number(r.observed) || 0) - (Number(r.baseline) || 0)) : 0
+      }));
+      const itVerifiedActiveInc = itOutcomeRows[0].indicativeIncremental;
+      const itAttributableReach = sp.impactTrace.attributionEvidenceStatus === 'Verified'
+        ? Math.min(itPotentialIncremental, itVerifiedActiveInc)
+        : 0;
+
+      let itStatus = 'OUTCOMES DOCUMENTED';
+      if (sp.impactTrace.attributionEvidenceStatus !== 'Verified') itStatus = 'ATTRIBUTION UNVERIFIED';
+      else if (itOutcomeRows.some(r => r.verified === 'Pending')) itStatus = 'PARTIAL OUTCOME EVIDENCE';
+
+      // Decision360 Readiness Conclusion
+      let decReadiness = 'REFER FOR INDEPENDENT CREDIT REVIEW';
+      let decFundingRec = 'Proceed to DBN Credit Committee with ring-fenced covenants & milestone disbursement';
+      if (egResult !== 'CLEAR FOR ASSESSMENT') {
+        decReadiness = 'STOP / PENDING ELIGIBILITY';
+        decFundingRec = 'Hold application until all 7 mandatory eligibility & policy gates are confirmed Yes';
+      } else if (pmBaseDscr < 1.0) {
+        decReadiness = 'CORPORATE REPAYMENT GAP - REVIEW';
+        decFundingRec = 'Restructure facility size/tenor or require equity/guarantee support (DSCR < 1.00x)';
+      } else if (rkVerifiedCount < 5) {
+        decReadiness = 'EVIDENCE VERIFICATION REQUIRED';
+        decFundingRec = 'Complete independent verification of remaining Risk360 evidence dimensions';
+      } else if (tsYesCount < 5) {
+        decReadiness = 'STRUCTURING / DUE DILIGENCE OUTSTANDING';
+        decFundingRec = 'Complete remaining Structure360 term sheet & legal prerequisites';
+      }
+
+      // Continuous Monitoring Escalation Logic
+      const mon = sp.monitoring;
+      const monStatuses = [mon.covenantStatus, mon.settlementStatus, mon.parOrFraudStatus];
+      let monEscalation = 'NORMAL MONITORING';
+      if (monStatuses.includes('Alert')) {
+        monEscalation = 'IMMEDIATE ESCALATION';
+      } else if (monStatuses.includes('Pending')) {
+        monEscalation = 'REVIEW REQUIRED';
+      }
+
+      const extVerifiedCount = mon.externalVerification.filter(e => e.status === 'Verified').length;
+
+      return {
+        // Arzikin
+        turnover24, cogs24, gp24, pbit24, interest24, ocf24,
+        grossMargin24, interestCover24, ocfToTurnover24,
+        agHasCfads, agCfads, agDs, agBaseDscr, agStressedCfads, agStressedDscr,
+        agVerifiedCount, agOutcome, agWhy, agNextAction,
+        // Aggregator Impact
+        womenSharePct, verifiedScaleCount, projectEvidenceCount,
+        vcRows, vcTotalPoints, vcMaxPoints, vcVerifiedFunctionsCount, serviceBreadthScore, impactBand,
+        agCombinedAssessment,
+        // Lender360
+        lnScaledDebtService, lnPreTaxEarnings, lnBaseCoverage, lnStressedEcl, lnStressedEarnings, lnStressedCoverage,
+        lnVerifiedCount, lnOutcome, lnWhy, lnNextAction,
+        // Payments360
+        pmGpv, pmNetFee, pmTakeRate, pmCads, pmDs, pmBaseDscr, pmStressedCads, pmStressedDscr,
+        pmVerifiedControls, pmOutcome, pmWhy, pmNextAction,
+        // Spine
+        vpVerifiedCount, egYesCount, egNoCount, egResult,
+        rkRows, rkVerifiedCount, rkCoveragePct, rkIndicator,
+        stIndicativeProduct, stDecisionStatus, tsYesCount,
+        imRows, imGrowthPct,
+        itPotentialIncremental, itOutcomeRows, itVerifiedActiveInc, itAttributableReach, itStatus,
+        decReadiness, decFundingRec, monEscalation, extVerifiedCount
+      };
+    }
+
+    // =========================================================================
+    // 5. FORMATTING & BADGE UTILITIES
+    // =========================================================================
+    function formatNGN(val) {
+      if (val === null || val === undefined || val === '' || isNaN(Number(val))) return '—';
+      const n = Math.round(Number(val));
+      return (n < 0 ? '-₦' : '₦') + Math.abs(n).toLocaleString('en-US');
+    }
+
+    function formatShortNGN(val) {
+      if (val === null || val === undefined || isNaN(Number(val))) return '—';
+      const n = Number(val);
+      const sign = n < 0 ? '-' : '';
+      const abs = Math.abs(n);
+      if (abs >= 1_000_000_000) return sign + '₦' + (abs / 1_000_000_000).toFixed(2) + 'B';
+      if (abs >= 1_000_000) return sign + '₦' + (abs / 1_000_000).toFixed(1) + 'M';
+      return formatNGN(n);
+    }
+
+    function formatInt(val) {
+      return Math.round(Number(val) || 0).toLocaleString('en-US');
+    }
+
+    function badge(text) {
+      const u = String(text).toUpperCase();
+      if (
+        u.includes('READY FOR INDEPENDENT') ||
+        u.includes('CLEAR') ||
+        u === 'VERIFIED' ||
+        u === 'YES' ||
+        u === 'NORMAL' ||
+        u === 'NORMAL MONITORING' ||
+        u === 'STRONG ECOSYSTEM IMPACT' ||
+        u === 'OUTCOMES DOCUMENTED' ||
+        u.includes('REFER FOR INDEPENDENT') ||
+        u.includes('STRUCTURE FOR INDEPENDENT')
+      ) {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>${text}</span>`;
+      }
+      if (
+        u.includes('RESTRUCTURE') ||
+        u.includes('BLOCKED') ||
+        u.includes('STOP') ||
+        u.includes('GAP') ||
+        u.includes('ALERT') ||
+        u.includes('IMMEDIATE ESCALATION') ||
+        u === 'NO' ||
+        u === 'ISSUE' ||
+        u === 'UNVERIFIED'
+      ) {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-rose-50 text-rose-800 border border-rose-300"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>${text}</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-amber-50 text-amber-900 border border-amber-300"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${text}</span>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('translate-y-16', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('translate-y-16', 'opacity-0'), 2600);
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & DEMO SCENARIO PRESETS
+    // =========================================================================
+    function switchModule(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      if (!mod) return;
+      state.activeModule = mod.id;
+      state.activeSubtab = mod.subtabs[0].id;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchSubtab(subId) {
+      for (const mod of MODULES) {
+        if (mod.subtabs.some(s => s.id === subId)) {
+          state.activeModule = mod.id;
+          state.activeSubtab = subId;
+          break;
+        }
+      }
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyScenarioPreset(preset) {
+      const prevMod = state.activeModule;
+      const prevSub = state.activeSubtab;
+      state = createInitialState();
+      state.activeModule = prevMod;
+      state.activeSubtab = prevSub;
+      state.activeScenario = preset;
+
+      if (preset === 'verify_all') {
+        // Verify all 3 Pathways + Governance Spine
+        state.aggregator360.evidenceChecks.forEach(c => c.status = 'Verified');
+        state.aggregatorImpact.scaleIndicators.forEach(s => { if (!s.isFormula) s.status = 'Verified'; });
+        state.aggregatorImpact.projects[0].status = 'Active verified';
+        state.aggregatorImpact.projects[1].status = 'Completed verified';
+        state.aggregatorImpact.projects[2].status = 'Active verified';
+        state.aggregatorImpact.valueChainFunctions.forEach(f => f.verified = 'Verified');
+
+        state.lender360.evidenceGates.forEach(g => g.status = 'Verified');
+
+        state.payments360.regulatoryPermissions = 'Verified';
+        state.payments360.cybersecurityReview = 'Verified';
+        state.payments360.settlementControls = 'Verified';
+
+        state.spine.ventureProfile.validationChecklist.forEach(i => i.status = 'Verified');
+        state.spine.eligibilityGates.forEach(g => g.status = 'Yes');
+        state.spine.risk360.dimensions.forEach(d => d.evidence = 'Verified');
+        state.spine.risk360.mitigants.forEach(m => m.status = 'Covenanted / Verified');
+        state.spine.structure360.termSheetChecks.forEach(c => c.status = 'Yes');
+        state.spine.impactTrace.attributionEvidenceStatus = 'Verified';
+        state.spine.impactTrace.outcomeChain.forEach((r, idx) => {
+          r.observed = Math.round(r.baseline + (r.target - r.baseline) * 0.72);
+          r.verified = 'Yes';
+        });
+        state.spine.monitoring.covenantStatus = 'Normal';
+        state.spine.monitoring.settlementStatus = 'Normal';
+        state.spine.monitoring.parOrFraudStatus = 'Normal';
+        state.spine.monitoring.externalVerification.forEach(e => e.status = 'Verified');
+
+        showToast("Scenario 2 Loaded: All evidence marked Verified across all pathways");
+      } else if (preset === 'arzikin_blank_cfads') {
+        state.aggregator360.projectedFacilityCfads = '';
+        state.activeModule = 'mod2';
+        state.activeSubtab = 'aggregator360';
+        showToast("Scenario 3 Loaded: Arzikin CFADS cleared -> 'NOT YET CALCULABLE' guardrail active");
+      } else if (preset === 'railsbridge_restructured') {
+        state.payments360.scheduledDebtService = 55000000; // ₦80M CADS / ₦55M = 1.45x Base, 1.16x Stressed
+        state.payments360.regulatoryPermissions = 'Verified';
+        state.payments360.cybersecurityReview = 'Verified';
+        state.payments360.settlementControls = 'Verified';
+        state.activeModule = 'mod4';
+        state.activeSubtab = 'payments360';
+        showToast("Scenario 4 Loaded: RailsBridge Debt Service resized to ₦55M (Stressed DSCR = 1.16x)");
+      } else {
+        showToast("Scenario 1 Loaded: Default Version 11 Workbook State");
+      }
+
+      renderApp();
+    }
+
+    function verifyPathwayEvidence(pathway) {
+      if (pathway === 'arzikin') {
+        state.aggregator360.evidenceChecks.forEach(c => c.status = 'Verified');
+        state.aggregatorImpact.scaleIndicators.forEach(s => { if (!s.isFormula) s.status = 'Verified'; });
+        state.aggregatorImpact.projects[0].status = 'Active verified';
+        state.aggregatorImpact.projects[1].status = 'Completed verified';
+        state.aggregatorImpact.projects[2].status = 'Active verified';
+        state.aggregatorImpact.valueChainFunctions.forEach(f => f.verified = 'Verified');
+        showToast("Verified all Arzikin Noma financial & ecosystem impact evidence");
+      } else if (pathway === 'sycamore') {
+        state.lender360.evidenceGates.forEach(g => g.status = 'Verified');
+        showToast("Verified all Sycamore NG loan tape, end-use & licensing gates");
+      } else if (pathway === 'railsbridge') {
+        state.payments360.regulatoryPermissions = 'Verified';
+        state.payments360.cybersecurityReview = 'Verified';
+        state.payments360.settlementControls = 'Verified';
+        showToast("Verified all RailsBridge regulatory, cyber & settlement controls");
+      }
+      renderApp();
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION RENDERERS
+    // =========================================================================
+    function renderNavigation() {
+      const primaryNav = document.getElementById('primary-module-nav');
+      primaryNav.innerHTML = MODULES.map(mod => {
+        const active = mod.id === state.activeModule;
+        const cls = active
+          ? 'bg-[#0D6E4E] text-white border-emerald-400/50 shadow-sm'
+          : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white border-transparent';
+        return `
+          <button onclick="switchModule('${mod.id}')" class="px-3.5 py-2 rounded-xl border text-xs font-bold whitespace-nowrap transition cursor-pointer ${cls}">
+            ${mod.label}
+          </button>
+        `;
+      }).join('');
+
+      const activeMod = MODULES.find(m => m.id === state.activeModule) || MODULES[0];
+      const subtabContainer = document.getElementById('subtab-buttons');
+      subtabContainer.innerHTML = activeMod.subtabs.map(sub => {
+        const active = sub.id === state.activeSubtab;
+        const cls = active
+          ? 'bg-[#0F2537] text-white shadow-xs'
+          : 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+        return `
+          <button onclick="switchSubtab('${sub.id}')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${cls}">
+            ${sub.label}
+          </button>
+        `;
+      }).join('');
+
+      const activeSubObj = activeMod.subtabs.find(s => s.id === state.activeSubtab) || activeMod.subtabs[0];
+      document.getElementById('active-sheets-badge').innerHTML = `Workbook Tab(s): <strong class="text-slate-800">${activeSubObj.sheets}</strong>`;
+    }
+
+    // =========================================================================
+    // 8. VIEW RENDERERS FOR ALL 6 MODULES / 22 SHEETS
+    // =========================================================================
+
+    // --- MODULE 1A: DEMO DASHBOARD (3-PATHWAY COMPARISON) ---
+    function renderDemoDashboard(m) {
+      const pathways = [
+        {
+          key: 'arzikin',
+          name: 'Arzikin Noma Limited',
+          tag: 'AGGREGATOR PATHWAY',
+          facility: formatShortNGN(state.aggregator360.proposedFacility),
+          baseDscr: m.agBaseDscr !== null ? `${m.agBaseDscr.toFixed(2)}x` : 'NOT YET CALCULABLE',
+          stressedDscr: m.agStressedDscr !== null ? `${m.agStressedDscr.toFixed(2)}x` : 'NOT YET CALCULABLE',
+          stressedNum: m.agStressedDscr !== null ? m.agStressedDscr : 0,
+          evidence: `${m.agVerifiedCount}/3 Verified`,
+          outcome: m.agOutcome,
+          why: m.agWhy,
+          combined: m.agCombinedAssessment,
+          targetSubtab: 'aggregator360',
+          stressAction: () => {
+            state.aggregator360.downsideHaircutPct = state.aggregator360.downsideHaircutPct === 20 ? 35 : 20;
+            renderApp();
+            showToast(`Arzikin Downside Haircut toggled to ${state.aggregator360.downsideHaircutPct}%`);
+          },
+          stressBtnLabel: `Haircut: ${state.aggregator360.downsideHaircutPct}%`
+        },
+        {
+          key: 'sycamore',
+          name: 'Sycamore NG',
+          tag: 'DIGITAL LENDER PATHWAY',
+          facility: formatShortNGN(state.lender360.requestedFunding),
+          baseDscr: `${m.lnBaseCoverage.toFixed(2)}x`,
+          stressedDscr: `${m.lnStressedCoverage.toFixed(2)}x`,
+          stressedNum: m.lnStressedCoverage,
+          evidence: `${m.lnVerifiedCount}/3 Verified`,
+          outcome: m.lnOutcome,
+          why: m.lnWhy,
+          combined: `PAR30: ${state.lender360.par30Pct}% | NPL90: ${state.lender360.npl90Pct}% | Scaled DS: ${formatShortNGN(m.lnScaledDebtService)}`,
+          targetSubtab: 'lender360',
+          stressAction: () => {
+            state.lender360.downsideLossUpliftPct = state.lender360.downsideLossUpliftPct === 35 ? 60 : 35;
+            renderApp();
+            showToast(`Sycamore ECL Stress Uplift toggled to +${state.lender360.downsideLossUpliftPct}%`);
+          },
+          stressBtnLabel: `ECL Uplift: +${state.lender360.downsideLossUpliftPct}%`
+        },
+        {
+          key: 'railsbridge',
+          name: 'RailsBridge Payments',
+          tag: 'PAYMENT INFRASTRUCTURE',
+          facility: formatShortNGN(state.payments360.requestedFinancing),
+          baseDscr: `${m.pmBaseDscr.toFixed(2)}x`,
+          stressedDscr: `${m.pmStressedDscr.toFixed(2)}x`,
+          stressedNum: m.pmStressedDscr,
+          evidence: `${m.pmVerifiedControls}/3 Controls`,
+          outcome: m.pmOutcome,
+          why: m.pmWhy,
+          combined: `GPV: ${formatShortNGN(m.pmGpv)} (Pass-through) | Net Fee: ${formatShortNGN(m.pmNetFee)} (${(m.pmTakeRate * 100).toFixed(2)}%)`,
+          targetSubtab: 'payments360',
+          stressAction: () => {
+            state.payments360.downsideHaircutPct = state.payments360.downsideHaircutPct === 20 ? 30 : 20;
+            renderApp();
+            showToast(`RailsBridge Downside Haircut toggled to ${state.payments360.downsideHaircutPct}%`);
+          },
+          stressBtnLabel: `Haircut: ${state.payments360.downsideHaircutPct}%`
+        }
+      ];
+
+      window._dashStressHandlers = {
+        arzikin: pathways[0].stressAction,
+        sycamore: pathways[1].stressAction,
+        railsbridge: pathways[2].stressAction
+      };
+
+      return `
+        <!-- Executive Demo Header Banner -->
+        <div class="bg-gradient-to-r from-[#0F2537] via-[#153550] to-[#0D6E4E] rounded-2xl p-6 sm:p-7 text-white shadow-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="max-w-3xl">
+              <span class="px-2.5 py-1 rounded bg-white/10 text-emerald-300 text-xs font-extrabold uppercase tracking-wider border border-white/15">DEMO DASHBOARD • MULTI-PATHWAY ROUTING ENGINE</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">DBN INNOVATE360 Side-by-Side Underwriting Comparison</h2>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed">
+                Compare repayment resilience, evidence verification, and ecosystem development impact across all 3 fintech/agritech pathways simultaneously. Edit inputs or toggle stress haircuts directly below.
+              </p>
+            </div>
+            <div class="bg-black/25 rounded-xl p-4 border border-white/15 shrink-0 text-xs space-y-1.5">
+              <div class="font-bold text-emerald-300 uppercase tracking-wider text-[10px]">DFI Credit Routing Threshold</div>
+              <div>Minimum Stressed Cover: <strong class="font-mono text-white">&ge; 1.00x</strong></div>
+              <div>Evidence Gate Rule: <strong class="font-mono text-white">100% Verified</strong></div>
+              <div>Governance Spine Status: <strong class="font-mono text-amber-300">${m.decReadiness}</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Pathway Interactive Comparison Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          ${pathways.map(p => {
+            const dscrPass = p.stressedNum >= 1.0 && p.stressedDscr !== 'NOT YET CALCULABLE';
+            const barWidth = p.stressedDscr === 'NOT YET CALCULABLE' ? 0 : Math.min(100, (p.stressedNum / 2.0) * 100);
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                <div>
+                  <!-- Card Top Header -->
+                  <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0D6E4E]">${p.tag}</span>
+                      <h3 class="text-lg font-extrabold text-slate-900">${p.name}</h3>
+                    </div>
+                    <div class="text-right">
+                      <span class="text-[10px] font-bold uppercase text-slate-400 block">Facility Request</span>
+                      <span class="text-base font-mono font-extrabold text-[#0F2537]">${p.facility}</span>
+                    </div>
+                  </div>
+
+                  <!-- Live DSCR Stress Gauge -->
+                  <div class="p-5 space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                      <div class="p-3 rounded-xl cell-green-calc">
+                        <div class="text-[10px] font-bold uppercase opacity-80">Base Coverage / DSCR</div>
+                        <div class="text-xl font-mono font-extrabold mt-0.5">${p.baseDscr}</div>
+                      </div>
+                      <div class="p-3 rounded-xl ${dscrPass ? 'cell-green-calc' : 'bg-rose-50 border border-rose-300 text-rose-900'}">
+                        <div class="text-[10px] font-bold uppercase opacity-80">Stressed DSCR</div>
+                        <div class="text-xl font-mono font-extrabold mt-0.5">${p.stressedDscr}</div>
+                      </div>
+                    </div>
+
+                    <!-- Visual 1.00x Threshold Bar -->
+                    <div>
+                      <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1">
+                        <span>Stressed Repayment Cover vs. 1.00x Floor</span>
+                        <span class="font-mono">${p.stressedDscr}</span>
+                      </div>
+                      <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="${dscrPass ? 'bg-[#0D6E4E]' : 'bg-rose-600'} h-full rounded-full transition-all duration-300" style="width: ${barWidth}%"></div>
+                        <!-- 1.00x marker at 50% (since scale is 0 to 2.0x) -->
+                        <div class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-slate-900" title="1.00x Minimum DSCR Threshold"></div>
+                      </div>
+                      <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-0.5">
+                        <span>0.00x</span>
+                        <span class="text-slate-700 font-bold">1.00x Floor</span>
+                        <span>2.00x+</span>
+                      </div>
+                    </div>
+
+                    <!-- Routing Outcome & Rationale -->
+                    <div class="pt-2 border-t border-slate-100 space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-slate-500">Routing Outcome:</span>
+                        ${badge(p.outcome)}
+                      </div>
+                      <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                        ${p.why}
+                      </p>
+                      <div class="text-[11px] font-semibold text-slate-700 bg-emerald-50/60 border border-emerald-200/80 px-3 py-2 rounded-lg">
+                        ${p.combined}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card Quick-Toggle Action Footer -->
+                <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <button onclick="switchSubtab('${p.targetSubtab}')" class="px-3 py-1.5 rounded-lg bg-[#0F2537] hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
+                    Open Case Sheet &rarr;
+                  </button>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="verifyPathwayEvidence('${p.key}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold transition cursor-pointer" title="Verify all evidence for this pathway">
+                      Verify Evidence
+                    </button>
+                    <button onclick="window._dashStressHandlers['${p.key}']()" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 text-[11px] font-bold transition cursor-pointer" title="Toggle stress test sensitivity">
+                      ${p.stressBtnLabel}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Executive Summary Synthesis Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Executive Summary Comparison Table (All 3 Pathways)</h3>
+              <p class="text-xs text-slate-500">Consolidated view linking financial actuals, stressed cash-flow cover, evidence status, and recommended next actions</p>
+            </div>
+            <span class="text-xs font-mono text-slate-500">Live Reactive Formula Matrix</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                  <th class="py-3 px-4">Pathway &amp; Applicant</th>
+                  <th class="py-3 px-3 text-right">Illustrative Facility</th>
+                  <th class="py-3 px-3">Primary Cash-Flow Anchor</th>
+                  <th class="py-3 px-3 text-right">Base Cover</th>
+                  <th class="py-3 px-3 text-right">Stressed Cover</th>
+                  <th class="py-3 px-3 text-center">Evidence</th>
+                  <th class="py-3 px-4">Current Routing Outcome</th>
+                  <th class="py-3 px-4">Recommended Next Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-4 font-extrabold text-slate-900">Arzikin Noma <span class="block text-[11px] font-normal text-slate-500">Commodity Aggregator</span></td>
+                  <td class="py-3.5 px-3 text-right font-mono font-bold">${formatNGN(state.aggregator360.proposedFacility)}</td>
+                  <td class="py-3.5 px-3 text-xs">FY24 Turnover ₦10.59B (<span class="text-emerald-700 font-bold">Audited</span>); Facility CFADS ${m.agHasCfads ? formatShortNGN(m.agCfads) : 'Blank'}</td>
+                  <td class="py-3.5 px-3 text-right font-mono font-bold">${m.agBaseDscr !== null ? m.agBaseDscr.toFixed(2) + 'x' : 'N/A'}</td>
+                  <td class="py-3.5 px-3 text-right font-mono font-extrabold ${m.agStressedDscr >= 1 ? 'text-emerald-700' : 'text-rose-700'}">${m.agStressedDscr !== null ? m.agStressedDscr.toFixed(2) + 'x' : 'N/A'}</td>
+                  <td class="py-3.5 px-3 text-center font-mono font-bold">${m.agVerifiedCount}/3</td>
+                  <td class="py-3.5 px-4">${badge(m.agOutcome)}</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">${m.agNextAction}</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-4 font-extrabold text-slate-900">Sycamore NG <span class="block text-[11px] font-normal text-slate-500">Digital Lender</span></td>
+                  <td class="py-3.5 px-3 text-right font-mono font-bold">${formatNGN(state.lender360.requestedFunding)}</td>
+                  <td class="py-3.5 px-3 text-xs">Loan Book ₦13.44B; Pre-Tax Earnings ${formatShortNGN(m.lnPreTaxEarnings)} vs. Scaled DS ${formatShortNGN(m.lnScaledDebtService)}</td>
+                  <td class="py-3.5 px-3 text-right font-mono font-bold">${m.lnBaseCoverage.toFixed(2)}x</td>
+                  <td class="py-3.5 px-3 text-right font-mono font-extrabold ${m.lnStressedCoverage >= 1 ? 'text-emerald-700' : 'text-rose-700'}">${m.lnStressedCoverage.toFixed(2)}x</td>
+                  <td class="py-3.5 px-3 text-center font-mono font-bold">${m.lnVerifiedCount}/3</td>
+                  <td class="py-3.5 px-4">${badge(m.lnOutcome)}</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">${m.lnNextAction}</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-4 font-extrabold text-slate-900">RailsBridge Payments <span class="block text-[11px] font-normal text-slate-500">Payment Infrastructure</span></td>
+                  <td class="py-3.5 px-3 text-right font-mono font-bold">${formatNGN(state.payments360.requestedFinancing)}</td>
+                  <td class="py-3.5 px-3 text-xs">GPV ₦12.0B (Pass-through); Net Fee ₦480M; CADS ${formatShortNGN(m.pmCads)} vs. DS ${formatShortNGN(m.pmDs)}</td>
+                  <td class="py-3.5 px-3 text-right font-mono font-bold">${m.pmBaseDscr.toFixed(2)}x</td>
+                  <td class="py-3.5 px-3 text-right font-mono font-extrabold ${m.pmStressedDscr >= 1 ? 'text-emerald-700' : 'text-rose-700'}">${m.pmStressedDscr.toFixed(2)}x</td>
+                  <td class="py-3.5 px-3 text-center font-mono font-bold">${m.pmVerifiedControls}/3</td>
+                  <td class="py-3.5 px-4">${badge(m.pmOutcome)}</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">${m.pmNextAction}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 1B: CREDIT GATES & IMPACT MATRIX ---
+    function renderGatesAndImpactMatrix(m) {
+      return `
+        <!-- Credit Gates Cross-Pathway Matrix -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="px-6 py-4 bg-[#0F2537] text-white">
+            <h2 class="text-lg font-extrabold">Cross-Pathway Credit Gates Matrix (<code class="font-mono text-emerald-300">Credit Gates</code>)</h2>
+            <p class="text-xs text-slate-300 mt-0.5">Side-by-side comparison of mandatory eligibility, cash-flow stress resilience, and documentary verification across pathways</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                  <th class="py-3 px-4">Credit Gate Criterion</th>
+                  <th class="py-3 px-4">Arzikin Noma (Aggregator)</th>
+                  <th class="py-3 px-4">Sycamore NG (Digital Lender)</th>
+                  <th class="py-3 px-4">RailsBridge (Payment Infra)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Gate 1: Audited / Verified Financial Baseline</td>
+                  <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded text-xs font-bold cell-audited-actual">FY2024 Audited Actuals (₦10.59B)</span></td>
+                  <td class="py-3.5 px-4"><span class="text-xs font-semibold text-slate-700">Illustrative Loan Book (₦13.44B)</span></td>
+                  <td class="py-3.5 px-4"><span class="text-xs font-semibold text-slate-700">Illustrative Net Fee Rev (₦480M)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Gate 2: Base Debt Service / Coverage (&ge; 1.00x)</td>
+                  <td class="py-3.5 px-4 font-mono font-bold">${m.agBaseDscr !== null ? m.agBaseDscr.toFixed(2) + 'x (Pass)' : 'NOT YET CALCULABLE'}</td>
+                  <td class="py-3.5 px-4 font-mono font-bold text-emerald-700">${m.lnBaseCoverage.toFixed(2)}x (Pass)</td>
+                  <td class="py-3.5 px-4 font-mono font-bold ${m.pmBaseDscr >= 1 ? 'text-emerald-700' : 'text-rose-700'}">${m.pmBaseDscr.toFixed(2)}x (${m.pmBaseDscr >= 1 ? 'Pass' : 'Below 1.0x'})</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Gate 3: Downside Stressed Coverage (&ge; 1.00x)</td>
+                  <td class="py-3.5 px-4 font-mono font-bold">${m.agStressedDscr !== null ? m.agStressedDscr.toFixed(2) + 'x (-' + state.aggregator360.downsideHaircutPct + '% CFADS)' : 'NOT YET CALCULABLE'}</td>
+                  <td class="py-3.5 px-4 font-mono font-bold text-emerald-700">${m.lnStressedCoverage.toFixed(2)}x (+${state.lender360.downsideLossUpliftPct}% ECL)</td>
+                  <td class="py-3.5 px-4 font-mono font-bold ${m.pmStressedDscr >= 1 ? 'text-emerald-700' : 'text-rose-700'}">${m.pmStressedDscr.toFixed(2)}x (-${state.payments360.downsideHaircutPct}% CADS)</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Gate 4: Pathway-Specific Evidence Verification</td>
+                  <td class="py-3.5 px-4">${badge(`${m.agVerifiedCount}/3 Verified`)}</td>
+                  <td class="py-3.5 px-4">${badge(`${m.lnVerifiedCount}/3 Verified`)}</td>
+                  <td class="py-3.5 px-4">${badge(`${m.pmVerifiedControls}/3 Verified`)}</td>
+                </tr>
+                <tr class="bg-slate-50 font-bold">
+                  <td class="py-3.5 px-4 text-slate-900">Gate 5: Overall Pathway Routing Decision</td>
+                  <td class="py-3.5 px-4">${badge(m.agOutcome)}</td>
+                  <td class="py-3.5 px-4">${badge(m.lnOutcome)}</td>
+                  <td class="py-3.5 px-4">${badge(m.pmOutcome)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Cross-Pathway Impact Matrix -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="px-6 py-4 bg-[#0D6E4E] text-white">
+            <h2 class="text-lg font-extrabold">Cross-Pathway Development Impact Matrix (<code class="font-mono text-emerald-200">Impact Matrix</code>)</h2>
+            <p class="text-xs text-emerald-100 mt-0.5">Comparing beneficiary profiles, inclusion metrics, and attribution guardrails across pathways</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                  <th class="py-3 px-4">Impact Dimension</th>
+                  <th class="py-3 px-4">Arzikin Noma (Aggregator)</th>
+                  <th class="py-3 px-4">Sycamore NG (Digital Lender)</th>
+                  <th class="py-3 px-4">RailsBridge (Payment Infra)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Primary End-Beneficiary</td>
+                  <td class="py-3.5 px-4">Smallholder farmers across 12 states &amp; 160 communities</td>
+                  <td class="py-3.5 px-4">Micro, Small &amp; Medium Enterprises (MSMEs) accessing credit</td>
+                  <td class="py-3.5 px-4">MSME merchants adopting digital payments &amp; records</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Headline Ecosystem Reach</td>
+                  <td class="py-3.5 px-4 font-mono font-bold">${formatInt(state.aggregatorImpact.scaleIndicators[0].value)} Farmers (${m.womenSharePct.toFixed(1)}% Women)</td>
+                  <td class="py-3.5 px-4 font-mono font-bold">${formatShortNGN(state.lender360.grossLoanBook)} Active MSME Loan Book</td>
+                  <td class="py-3.5 px-4 font-mono font-bold">${formatInt(state.payments360.activeMsmeMerchants)} Baseline Merchants (Target: ${formatInt(state.spine.impact360.metrics[0].target)})</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Value-Chain / Attribution Score</td>
+                  <td class="py-3.5 px-4">${badge(`${m.impactBand} (${m.vcTotalPoints}/39 pts • ${m.serviceBreadthScore}/100)`)}</td>
+                  <td class="py-3.5 px-4">${badge(state.lender360.evidenceGates[1].status === 'Verified' ? 'MSME End-Use Verified' : 'MSME End-Use Pending')}</td>
+                  <td class="py-3.5 px-4">${badge(`${m.itStatus} (+${formatInt(m.itPotentialIncremental)} Counterfactual)`)}</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Anti-Inflation Guardrail</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">Only active AND verified value-chain functions earn points (0–39).</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">Consumer/salary loans excluded from DBN MSME on-lending count.</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600">₦12.0B GPV and 8,500 pre-existing merchants excluded from additionality.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 1C: INTERVENTION360 ROUTING ---
+    function renderIntervention360() {
+      const instruments = [
+        {
+          pathway: 'Commodity Aggregator (e.g., Arzikin Noma)',
+          condition: 'Strong audited turnover & offtake contracts, but negative historical OCF due to seasonal inventory absorption.',
+          instrument: 'Ring-Fenced Working Capital / Offtake-Backed Facility + Partial Credit Guarantee',
+          controls: 'Tripartite offtake assignment, warehouse receipt collateral, disbursement directly to verified input/grain suppliers.'
+        },
+        {
+          pathway: 'Digital Lender (e.g., Sycamore NG)',
+          condition: 'Established loan book (₦13.44B), controlled PAR30 (8.5%), and positive stressed coverage (1.23x) under +35% ECL shock.',
+          instrument: 'Wholesale On-Lending Line of Credit (PFIs / Eligible Fintech Lenders)',
+          controls: 'Dedicated MSME sub-ledger, portfolio covenants (PAR30 < 10%, NPL90 < 6%), quarterly loan tape audit.'
+        },
+        {
+          pathway: 'Payment Infrastructure (e.g., RailsBridge)',
+          condition: 'High GPV (₦12.0B) but thin net fee take rate (4.0%) and Stressed DSCR < 1.0x (0.67x) on senior debt request.',
+          instrument: 'RESTRUCTURE / ALTERNATIVE: Venture Debt / Mezzanine / Equity Co-Investment or Resized Senior Tranche',
+          controls: 'Ring-fenced corporate fee collection account (never merchant settlement float), milestone CapEx drawdown.'
+        },
+        {
+          pathway: 'Early-Stage / Pre-Profit Ecosystem Enabler',
+          condition: 'High MSME inclusion potential (women/youth rural onboarding) but unverified baseline data or sub-1.0x debt service.',
+          instrument: 'Technical Assistance (TA) Grant + Capacity Building + Blended First-Loss Facility',
+          controls: 'Disbursement tied to verified unique MSME IDs, digital record adoption, and audit readiness milestones.'
+        }
+      ];
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="pb-4 border-b border-slate-200">
+            <h2 class="text-xl font-extrabold text-slate-900">Intervention360 DFI Instrument Routing Matrix (<code class="font-mono text-[#0D6E4E]">Intervention360</code>)</h2>
+            <p class="text-xs text-slate-500 mt-1">Aligning DBN financing instruments, credit enhancements, and ring-fencing controls to each ecosystem business model</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+            ${instruments.map((inst, idx) => `
+              <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded bg-[#0F2537] text-white font-mono text-xs font-bold">Route 0${idx + 1}</span>
+                    <span class="text-[11px] font-bold text-[#0D6E4E]">DBN Instrument Mapping</span>
+                  </div>
+                  <h3 class="text-base font-extrabold text-slate-900">${inst.pathway}</h3>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed"><strong>Diagnostic Trigger:</strong> ${inst.condition}</p>
+                  <div class="mt-3 p-3 rounded-xl cell-green-calc text-xs">
+                    <div class="text-[10px] uppercase tracking-wider opacity-80">Recommended DFI Instrument</div>
+                    <div class="mt-0.5 font-extrabold">${inst.instrument}</div>
+                  </div>
+                </div>
+                <div class="mt-3 pt-3 border-t border-slate-200 text-xs text-slate-700">
+                  <strong>Mandatory Ring-Fencing &amp; Controls:</strong> ${inst.controls}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 2A: AGGREGATOR360 UNDERWRITING ---
+    function renderAggregator360(m) {
+      const ag = state.aggregator360;
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-[#0F2537] text-white font-mono text-xs font-bold">AGGREGATOR360</span>
+                <h2 class="text-xl font-extrabold text-slate-900">${ag.borrowerName} — Commodity Aggregator Underwriting</h2>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Separating statutory FY2024 Audited Actuals from illustrative blue demo facility projections</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${badge(m.agOutcome)}
+            </div>
+          </div>
+
+          <!-- Split Panel: Left = Audited Actuals (Locked) | Right = Blue Editable Demo Inputs -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 mt-6">
+            <!-- Left 5 Cols: FY2024 Audited Actuals -->
+            <div class="xl:col-span-5 rounded-2xl cell-audited-actual p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-emerald-300/70 pb-3">
+                <div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-800 text-white text-[10px] font-extrabold uppercase tracking-wider">AUDITED ACTUAL (FY2024)</span>
+                  <h3 class="text-sm font-extrabold text-emerald-950 mt-1">Statutory Financial Anchor (p9–p12)</h3>
+                </div>
+                <button onclick="switchSubtab('arzikin_actuals')" class="text-xs font-bold text-emerald-800 underline hover:text-emerald-950 cursor-pointer">
+                  View Full 17 Lines &rarr;
+                </button>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <div class="flex justify-between py-1.5 border-b border-emerald-200/70">
+                  <span class="font-semibold">Audited Turnover (FY2024)</span>
+                  <span class="font-mono font-extrabold">${formatNGN(m.turnover24)}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-emerald-200/70">
+                  <span class="font-semibold">Audited Gross Profit (31.52% Margin)</span>
+                  <span class="font-mono font-extrabold">${formatNGN(m.gp24)}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-emerald-200/70">
+                  <span class="font-semibold">Audited Operating Profit (PBIT)</span>
+                  <span class="font-mono font-extrabold">${formatNGN(m.pbit24)}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-emerald-200/70">
+                  <span class="font-semibold">Audited Bank Interest (4.98x Proxy)</span>
+                  <span class="font-mono font-extrabold">${formatNGN(m.interest24)}</span>
+                </div>
+                <div class="flex justify-between py-1.5">
+                  <span class="font-bold text-rose-800">Audited Operating Cash Flow (OCF)</span>
+                  <span class="font-mono font-extrabold text-rose-800">${formatNGN(m.ocf24)}</span>
+                </div>
+              </div>
+
+              <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-[11px] text-amber-950 leading-relaxed">
+                <strong>Why Ring-Fenced Facility CFADS is Required:</strong> Historical FY2024 OCF was <strong>-₦3.46B</strong> due to seasonal inventory &amp; receivable expansion. Underwriting requires dedicated, offtake-backed facility cash flows rather than unadjusted historical OCF.
+              </div>
+            </div>
+
+            <!-- Right 7 Cols: Blue Editable Facility Inputs & Green Formula Outputs -->
+            <div class="xl:col-span-7 space-y-5">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D4ED8]">Illustrative Demo Facility Inputs (Blue = Editable)</h3>
+                  <div class="flex gap-2">
+                    <button onclick="state.aggregator360.projectedFacilityCfads = ''; renderApp(); showToast('Cleared CFADS to test NOT YET CALCULABLE guardrail')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-bold cursor-pointer">
+                      Test Blank CFADS
+                    </button>
+                    <button onclick="state.aggregator360.projectedFacilityCfads = 900000000; renderApp(); showToast('Restored ₦900M Projected Facility CFADS')" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 border border-blue-300 text-[11px] font-bold cursor-pointer">
+                      Restore ₦900M CFADS
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Proposed DBN Facility (NGN)</label>
+                    <input type="number" step="50000000" value="${ag.proposedFacility}" oninput="state.aggregator360.proposedFacility = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                    <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(ag.proposedFacility)}</span>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Projected Facility CFADS (NGN) <span class="text-[10px] text-blue-700">(Clear to test guardrail)</span></label>
+                    <input type="number" step="25000000" placeholder="Enter projected CFADS..." value="${ag.projectedFacilityCfads}" oninput="state.aggregator360.projectedFacilityCfads = this.value === '' ? '' : Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                    <span class="text-[11px] font-mono text-slate-500 mt-1 block">${m.agHasCfads ? formatNGN(m.agCfads) : 'Blank / Not Entered'}</span>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Downside CFADS Haircut (%)</label>
+                    <input type="number" min="0" max="100" step="5" value="${ag.downsideHaircutPct}" oninput="state.aggregator360.downsideHaircutPct = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Scheduled Annual Debt Service (NGN)</label>
+                    <input type="number" min="1" step="25000000" value="${ag.annualDebtService}" oninput="state.aggregator360.annualDebtService = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                    <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(ag.annualDebtService)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Green Calculated Formula Outputs -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-4 rounded-xl cell-green-calc">
+                  <div class="text-[10px] font-bold uppercase opacity-80">Base Facility DSCR</div>
+                  <div class="text-xl font-mono font-extrabold mt-1">${m.agBaseDscr !== null ? m.agBaseDscr.toFixed(2) + 'x' : 'NOT YET CALCULABLE'}</div>
+                  <div class="text-[10px] opacity-75 mt-0.5">CFADS / Debt Service</div>
+                </div>
+                <div class="p-4 rounded-xl cell-green-calc">
+                  <div class="text-[10px] font-bold uppercase opacity-80">Stressed CFADS (-${ag.downsideHaircutPct}%)</div>
+                  <div class="text-xl font-mono font-extrabold mt-1">${m.agStressedCfads !== null ? formatShortNGN(m.agStressedCfads) : 'NOT YET CALCULABLE'}</div>
+                  <div class="text-[10px] opacity-75 mt-0.5">Downside cash buffer</div>
+                </div>
+                <div class="p-4 rounded-xl ${m.agStressedDscr !== null && m.agStressedDscr < 1 ? 'bg-rose-50 border border-rose-300 text-rose-900' : 'cell-green-calc'}">
+                  <div class="text-[10px] font-bold uppercase opacity-80">Stressed Facility DSCR</div>
+                  <div class="text-xl font-mono font-extrabold mt-1">${m.agStressedDscr !== null ? m.agStressedDscr.toFixed(2) + 'x' : 'NOT YET CALCULABLE'}</div>
+                  <div class="text-[10px] opacity-75 mt-0.5">Floor &ge; 1.00x</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Mandatory Evidence Checks & Combined Routing Summary -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 pt-6 border-t border-slate-200">
+            <div class="lg:col-span-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-slate-900">Mandatory Aggregator Evidence Checks (${m.agVerifiedCount}/3 Verified)</h3>
+                <button onclick="state.aggregator360.evidenceChecks.forEach(c => c.status = 'Verified'); renderApp(); showToast('All 3 Arzikin evidence checks verified')" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold cursor-pointer">
+                  Verify All 3
+                </button>
+              </div>
+              <div class="space-y-2.5">
+                ${ag.evidenceChecks.map((chk, idx) => `
+                  <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-800">${idx + 1}. ${chk.label}</span>
+                    <div class="flex gap-1.5 shrink-0">
+                      ${['Pending', 'Verified', 'Issue'].map(st => {
+                        const active = chk.status === st;
+                        const cls = active
+                          ? (st === 'Verified' ? 'bg-emerald-600 text-white border-emerald-600' : (st === 'Issue' ? 'bg-rose-600 text-white border-rose-600' : 'bg-amber-500 text-white border-amber-500'))
+                          : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100';
+                        return `<button onclick="state.aggregator360.evidenceChecks[${idx}].status = '${st}'; renderApp()" class="px-2.5 py-1 rounded-md border text-[11px] font-bold cursor-pointer ${cls}">${st}</button>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-[#0F2537] text-white rounded-2xl p-5 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Live Aggregator Routing &amp; Combined Assessment</div>
+                <div class="mt-2">${badge(m.agOutcome)}</div>
+                <div class="mt-3 space-y-2 text-xs text-slate-200">
+                  <p><strong class="text-white">Why this result?</strong> ${m.agWhy}</p>
+                  <p><strong class="text-white">Next action:</strong> ${m.agNextAction}</p>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/10 border border-white/15 text-xs">
+                <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Combined Credit + Ecosystem Impact</div>
+                <div class="font-extrabold text-white mt-0.5">${m.agCombinedAssessment}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 2B: ARZIKIN 2024 AUDITED ACTUALS ---
+    function renderArzikinActuals(m) {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="px-6 py-5 bg-[#0F2537] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-emerald-500 text-[#0F2537] text-[10px] font-extrabold uppercase tracking-wider">AUDITED ACTUALS</span>
+                <h2 class="text-lg sm:text-xl font-extrabold">Arzikin Noma Limited — FY2024 vs FY2023 Statutory Financials</h2>
+              </div>
+              <p class="text-xs text-slate-300 mt-1">Extracted from Audited Financial Statements (pages 9–13). Locked to preserve statutory data integrity.</p>
+            </div>
+          </div>
+
+          <!-- Key Derived Financial Ratios & Explicit Governance Warning -->
+          <div class="p-6 bg-slate-50 border-b border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl cell-audited-actual">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider">FY2024 Gross Profit Margin</div>
+              <div class="text-2xl font-mono font-extrabold mt-1">${(m.grossMargin24 * 100).toFixed(2)}%</div>
+              <div class="text-[11px] mt-0.5">₦3.34B Gross Profit / ₦10.59B Turnover</div>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">FY2024 Interest Coverage Ratio</div>
+              <div class="text-2xl font-mono font-extrabold mt-1">${m.interestCover24.toFixed(2)}x</div>
+              <div class="text-[11px] font-bold text-rose-700 mt-0.5">Warning: Historical earnings-based proxy, NOT DSCR</div>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-950">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-800">Operating Cash Flow / Turnover</div>
+              <div class="text-2xl font-mono font-extrabold mt-1">${(m.ocfToTurnover24 * 100).toFixed(2)}%</div>
+              <div class="text-[11px] mt-0.5">Negative OCF (-₦3.46B) due to inventory &amp; receivable growth</div>
+            </div>
+          </div>
+
+          <!-- 17-Line Audited Financial Statements Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                  <th class="py-3 px-4">Statement</th>
+                  <th class="py-3 px-4">Audited Line Item</th>
+                  <th class="py-3 px-4 text-right">FY2024 Audited (NGN)</th>
+                  <th class="py-3 px-4 text-right">FY2023 Audited (NGN)</th>
+                  <th class="py-3 px-4 text-right">YoY Change</th>
+                  <th class="py-3 px-4">Citation</th>
+                  <th class="py-3 px-4">Analyst Reconciliation Note</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${state.arzikinActuals.map(row => {
+                  const yoy = row.fy2023 !== 0 ? ((row.fy2024 - row.fy2023) / Math.abs(row.fy2023)) * 100 : 0;
+                  const isNeg = row.fy2024 < 0;
+                  return `
+                    <tr class="hover:bg-emerald-50/30">
+                      <td class="py-3 px-4 text-[11px] font-bold text-slate-500">${row.section}</td>
+                      <td class="py-3 px-4 font-bold text-slate-900">${row.item}</td>
+                      <td class="py-3 px-4 text-right font-mono font-extrabold ${isNeg ? 'text-rose-700' : 'text-emerald-900'}">${formatNGN(row.fy2024)}</td>
+                      <td class="py-3 px-4 text-right font-mono text-slate-600">${formatNGN(row.fy2023)}</td>
+                      <td class="py-3 px-4 text-right font-mono text-xs font-bold ${yoy >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${yoy >= 0 ? '+' : ''}${yoy.toFixed(1)}%</td>
+                      <td class="py-3 px-4 font-mono text-[11px] text-slate-500">${row.source}</td>
+                      <td class="py-3 px-4 text-xs text-slate-600">${row.note}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 2C: AGGREGATOR IMPACT SCORECARD ---
+    function renderAggregatorImpact(m) {
+      const ai = state.aggregatorImpact;
+      return `
+        <!-- Top Scorecard Summary Banner -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-[#0D6E4E] text-white font-mono text-xs font-bold">AGGREGATOR IMPACT</span>
+                <h2 class="text-xl font-extrabold text-slate-900">Arzikin Noma — Ecosystem &amp; Value-Chain Impact Scorecard</h2>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Strict evidence rule: Value-chain points calculate ONLY when Active = Yes AND Verified = Verified</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="verifyPathwayEvidence('arzikin')" class="px-3.5 py-2 rounded-xl bg-[#0D6E4E] hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                Verify All Impact Indicators &amp; Functions
+              </button>
+              <button onclick="state.aggregatorImpact.valueChainFunctions.forEach(f => f.verified = 'Pending'); state.aggregatorImpact.scaleIndicators.forEach(s => { if(!s.isFormula) s.status = 'Pending'; }); renderApp(); showToast('Reset Aggregator Impact to Pending')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+                Reset Pending
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Summary KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+            <div class="p-4 rounded-xl cell-green-calc">
+              <div class="text-[10px] font-bold uppercase opacity-80">Verified Value-Chain Score</div>
+              <div class="text-2xl font-mono font-extrabold mt-1">${m.vcTotalPoints} <span class="text-sm font-normal">/ ${m.vcMaxPoints} pts</span></div>
+              <div class="text-[11px] mt-0.5">${m.vcVerifiedFunctionsCount} of 13 functions verified</div>
+            </div>
+            <div class="p-4 rounded-xl cell-green-calc">
+              <div class="text-[10px] font-bold uppercase opacity-80">Service Breadth Score</div>
+              <div class="text-2xl font-mono font-extrabold mt-1">${m.serviceBreadthScore} <span class="text-sm font-normal">/ 100</span></div>
+              <div class="w-full bg-emerald-200 h-2 rounded-full mt-2 overflow-hidden">
+                <div class="bg-[#0D6E4E] h-full transition-all duration-300" style="width: ${m.serviceBreadthScore}%"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Impact Classification Band</div>
+              <div class="mt-1">${badge(m.impactBand)}</div>
+              <div class="text-[10px] text-slate-500 mt-1">Thresholds: &lt;14 Basic | &lt;26 Developing | &ge;26 Strong</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Verified Partnerships &amp; Scale</div>
+              <div class="text-xl font-mono font-extrabold text-slate-900 mt-1">${m.projectEvidenceCount} Projects <span class="text-xs font-normal text-slate-500">• ${m.verifiedScaleCount}/10 Scale</span></div>
+              <div class="text-[11px] text-emerald-700 font-bold mt-0.5">Women Farmer Share: ${m.womenSharePct.toFixed(1)}%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section A: 11 Scale, Reach & Inclusion Indicators -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+            <h3 class="text-base font-extrabold text-slate-900">Section A: Smallholder Scale, Reach &amp; Inclusion Indicators (11 Metrics)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                  <th class="py-2.5 px-4">#</th>
+                  <th class="py-2.5 px-4">Scale &amp; Inclusion Indicator</th>
+                  <th class="py-2.5 px-4 text-right">Reported / Computed Value</th>
+                  <th class="py-2.5 px-4">Unit</th>
+                  <th class="py-2.5 px-4 text-center">Verification Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${ai.scaleIndicators.map((ind, idx) => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-500">${idx + 1}</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">${ind.label}</td>
+                    <td class="py-2.5 px-4 text-right">
+                      ${ind.isFormula
+                        ? `<span class="px-3 py-1 rounded-lg font-mono text-xs cell-green-calc">${m.womenSharePct.toFixed(1)}%</span>`
+                        : `<input type="number" value="${ind.value}" oninput="state.aggregatorImpact.scaleIndicators[${idx}].value = Number(this.value); renderApp()" class="w-28 text-right px-2.5 py-1 rounded-lg font-mono text-xs cell-blue-input" />`
+                      }
+                    </td>
+                    <td class="py-2.5 px-4 text-xs text-slate-500">${ind.unit}</td>
+                    <td class="py-2.5 px-4 text-center">
+                      ${ind.isFormula
+                        ? `<span class="text-[11px] font-mono text-emerald-700 font-bold">Auto Formula</span>`
+                        : `<div class="inline-flex gap-1">
+                            ${['Pending', 'Verified'].map(st => {
+                              const act = ind.status === st;
+                              return `<button onclick="state.aggregatorImpact.scaleIndicators[${idx}].status = '${st}'; renderApp()" class="px-2.5 py-1 rounded border text-[11px] font-bold cursor-pointer ${act ? (st === 'Verified' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-amber-500 text-white border-amber-500') : 'bg-white text-slate-600 border-slate-300'}">${st}</button>`;
+                            }).join('')}
+                          </div>`
+                      }
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section B: Project & Partnership Register -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Section B: Institutional Project &amp; Partnership Register</h3>
+              <p class="text-xs text-slate-500">Counts active or completed verified donor/DFI programs (Project evidence count = ${m.projectEvidenceCount})</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                  <th class="py-2.5 px-4">Partner / Institution</th>
+                  <th class="py-2.5 px-4">Program Scope</th>
+                  <th class="py-2.5 px-4 text-right">Farmers Covered</th>
+                  <th class="py-2.5 px-4 text-center">Verification Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${ai.projects.map((pr, idx) => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4">
+                      <input type="text" value="${pr.partner}" oninput="state.aggregatorImpact.projects[${idx}].partner = this.value" class="w-full px-2.5 py-1 rounded-lg text-xs cell-blue-input" />
+                    </td>
+                    <td class="py-2.5 px-4">
+                      <input type="text" value="${pr.scope}" oninput="state.aggregatorImpact.projects[${idx}].scope = this.value" class="w-full px-2.5 py-1 rounded-lg text-xs border border-slate-300 bg-white text-slate-700" />
+                    </td>
+                    <td class="py-2.5 px-4 text-right">
+                      <input type="number" value="${pr.farmers}" oninput="state.aggregatorImpact.projects[${idx}].farmers = Number(this.value)" class="w-24 text-right px-2.5 py-1 rounded-lg font-mono text-xs cell-blue-input" />
+                    </td>
+                    <td class="py-2.5 px-4 text-center">
+                      <select onchange="state.aggregatorImpact.projects[${idx}].status = this.value; renderApp()" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-white text-slate-800 cursor-pointer">
+                        ${['Not verified', 'Pending', 'Active verified', 'Completed verified'].map(st => `<option value="${st}" ${pr.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section C: 13 Value-Chain Participation Functions -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Section C: 13 Value-Chain Participation Functions (Max 39 Points)</h3>
+              <p class="text-xs text-slate-500">Formula: <code class="font-mono bg-slate-200 px-1 rounded">IF(AND(Active="Yes", Verified="Verified"), ImpactLevel, 0)</code></p>
+            </div>
+            <div class="font-mono text-sm font-extrabold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+              Total: ${m.vcTotalPoints} / 39 pts (${m.serviceBreadthScore}/100)
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                  <th class="py-2.5 px-4">#</th>
+                  <th class="py-2.5 px-4">Value-Chain Function</th>
+                  <th class="py-2.5 px-3 text-center">Active?</th>
+                  <th class="py-2.5 px-3 text-center">Verified?</th>
+                  <th class="py-2.5 px-3 text-center">Impact Level (0–3)</th>
+                  <th class="py-2.5 px-4 text-right">Verified Points</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${m.vcRows.map((fn, idx) => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-500">${idx + 1}</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">${fn.name}</td>
+                    <td class="py-2.5 px-3 text-center">
+                      <select onchange="state.aggregatorImpact.valueChainFunctions[${idx}].active = this.value; renderApp()" class="px-2 py-1 rounded border border-slate-300 text-xs font-bold bg-white">
+                        <option value="Yes" ${fn.active === 'Yes' ? 'selected' : ''}>Yes</option>
+                        <option value="No" ${fn.active === 'No' ? 'selected' : ''}>No</option>
+                      </select>
+                    </td>
+                    <td class="py-2.5 px-3 text-center">
+                      <select onchange="state.aggregatorImpact.valueChainFunctions[${idx}].verified = this.value; renderApp()" class="px-2 py-1 rounded border text-xs font-bold ${fn.verified === 'Verified' ? 'bg-emerald-50 border-emerald-400 text-emerald-800' : 'bg-amber-50 border-amber-300 text-amber-900'}">
+                        <option value="Pending" ${fn.verified === 'Pending' ? 'selected' : ''}>Pending</option>
+                        <option value="Verified" ${fn.verified === 'Verified' ? 'selected' : ''}>Verified</option>
+                        <option value="Not evidenced" ${fn.verified === 'Not evidenced' ? 'selected' : ''}>Not evidenced</option>
+                      </select>
+                    </td>
+                    <td class="py-2.5 px-3 text-center">
+                      <select onchange="state.aggregatorImpact.valueChainFunctions[${idx}].level = Number(this.value); renderApp()" class="px-2 py-1 rounded text-xs cell-blue-input">
+                        <option value="0" ${fn.level === 0 ? 'selected' : ''}>0 - None</option>
+                        <option value="1" ${fn.level === 1 ? 'selected' : ''}>1 - Basic reach</option>
+                        <option value="2" ${fn.level === 2 ? 'selected' : ''}>2 - Established</option>
+                        <option value="3" ${fn.level === 3 ? 'selected' : ''}>3 - Measurable outcomes</option>
+                      </select>
+                    </td>
+                    <td class="py-2.5 px-4 text-right font-mono font-extrabold ${fn.points > 0 ? 'text-emerald-700' : 'text-slate-400'}">
+                      ${fn.points} / 3
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 3: LENDER360 (SYCAMORE NG) ---
+    function renderLender360(m) {
+      const ln = state.lender360;
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-[#0F2537] text-white font-mono text-xs font-bold">LENDER360</span>
+                <h2 class="text-xl font-extrabold text-slate-900">${ln.lenderName} — Wholesale Digital Lender Assessment</h2>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Portfolio quality (PAR30 / NPL90), proportional debt service scaling, and +35% ECL stress simulation</p>
+            </div>
+            <div>${badge(m.lnOutcome)}</div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 mt-6">
+            <!-- Left 7 Cols: Blue Editable Inputs -->
+            <div class="xl:col-span-7 space-y-4">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D4ED8] bg-blue-50 px-3 py-2 rounded-lg border border-blue-200">Digital Lender Portfolio &amp; Earnings Inputs (Blue = Editable)</h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Requested DBN Funding (NGN)</label>
+                  <input type="number" step="50000000" value="${ln.requestedFunding}" oninput="state.lender360.requestedFunding = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(ln.requestedFunding)} (Ref baseline: ₦870M)</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Gross Loan Book (NGN)</label>
+                  <input type="number" step="100000000" value="${ln.grossLoanBook}" oninput="state.lender360.grossLoanBook = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(ln.grossLoanBook)}</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">PAR30 — Portfolio at Risk &gt; 30d (%)</label>
+                  <input type="number" step="0.1" value="${ln.par30Pct}" oninput="state.lender360.par30Pct = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">NPL90 — Non-Performing Loans &gt; 90d (%)</label>
+                  <input type="number" step="0.1" value="${ln.npl90Pct}" oninput="state.lender360.npl90Pct = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Annual Interest &amp; Fee Income (NGN)</label>
+                  <input type="number" step="50000000" value="${ln.annualInterestFeeIncome}" oninput="state.lender360.annualInterestFeeIncome = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(ln.annualInterestFeeIncome)}</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Annual ECL Provision (NGN)</label>
+                  <input type="number" step="50000000" value="${ln.annualEclProvision}" oninput="state.lender360.annualEclProvision = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(ln.annualEclProvision)}</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Funding Cost + Operating Expenses (NGN)</label>
+                  <input type="number" step="50000000" value="${ln.fundingAndOpex}" oninput="state.lender360.fundingAndOpex = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(ln.fundingAndOpex)}</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Downside ECL Loss Uplift (%)</label>
+                  <input type="number" step="5" value="${ln.downsideLossUpliftPct}" oninput="state.lender360.downsideLossUpliftPct = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Green Calculated Coverage Outputs -->
+            <div class="xl:col-span-5 space-y-4">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#047857] bg-emerald-50 px-3 py-2 rounded-lg border border-emerald-200">Calculated Debt Service &amp; Stress Outputs (Green)</h3>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl cell-green-calc">
+                  <div class="text-[10px] font-bold uppercase opacity-80">Pre-Tax Earnings</div>
+                  <div class="text-lg font-mono font-extrabold mt-0.5">${formatShortNGN(m.lnPreTaxEarnings)}</div>
+                  <div class="text-[10px] opacity-75">Income − ECL − OpEx</div>
+                </div>
+                <div class="p-3.5 rounded-xl cell-green-calc">
+                  <div class="text-[10px] font-bold uppercase opacity-80">Proportional Debt Service</div>
+                  <div class="text-lg font-mono font-extrabold mt-0.5">${formatShortNGN(m.lnScaledDebtService)}</div>
+                  <div class="text-[10px] opacity-75">₦720M × (${formatShortNGN(ln.requestedFunding)} / ₦870M)</div>
+                </div>
+                <div class="p-3.5 rounded-xl cell-green-calc">
+                  <div class="text-[10px] font-bold uppercase opacity-80">Base Debt Coverage</div>
+                  <div class="text-2xl font-mono font-extrabold mt-0.5">${m.lnBaseCoverage.toFixed(2)}x</div>
+                  <div class="text-[10px] opacity-75">Pre-Tax / Scaled DS</div>
+                </div>
+                <div class="p-3.5 rounded-xl ${m.lnStressedCoverage >= 1 ? 'cell-green-calc' : 'bg-rose-50 border border-rose-300 text-rose-900'}">
+                  <div class="text-[10px] font-bold uppercase opacity-80">Stressed Coverage</div>
+                  <div class="text-2xl font-mono font-extrabold mt-0.5">${m.lnStressedCoverage.toFixed(2)}x</div>
+                  <div class="text-[10px] opacity-75">Under +${ln.downsideLossUpliftPct}% ECL (${formatShortNGN(m.lnStressedEcl)})</div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#0F2537] text-white text-xs space-y-2">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Lender360 Routing Conclusion</div>
+                <div>${badge(m.lnOutcome)}</div>
+                <p class="text-slate-200 leading-relaxed pt-1">${m.lnWhy}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Digital Lender Evidence Gates -->
+          <div class="mt-6 pt-6 border-t border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-slate-900">Mandatory Digital Lender Evidence Gates (${m.lnVerifiedCount}/3 Verified)</h3>
+              <button onclick="verifyPathwayEvidence('sycamore')" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold cursor-pointer">
+                Verify All 3 Gates
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${ln.evidenceGates.map((g, idx) => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
+                  <span class="text-xs font-bold text-slate-800">${idx + 1}. ${g.label}</span>
+                  <div class="flex gap-1.5">
+                    ${['Pending', 'Verified', 'Issue'].map(st => {
+                      const act = g.status === st;
+                      const cls = act
+                        ? (st === 'Verified' ? 'bg-emerald-600 text-white border-emerald-600' : (st === 'Issue' ? 'bg-rose-600 text-white border-rose-600' : 'bg-amber-500 text-white border-amber-500'))
+                        : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100';
+                      return `<button onclick="state.lender360.evidenceGates[${idx}].status = '${st}'; renderApp()" class="flex-1 py-1 rounded border text-[11px] font-bold cursor-pointer ${cls}">${st}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 4: PAYMENTS360 & FINTECH360 (RAILSBRIDGE) ---
+    function renderPayments360(m) {
+      const pm = state.payments360;
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-[#0F2537] text-white font-mono text-xs font-bold">PAYMENTS360 • FINTECH360</span>
+                <h2 class="text-xl font-extrabold text-slate-900">${pm.companyName} — Payment Infrastructure Underwriting</h2>
+              </div>
+              <p class="text-xs font-bold text-rose-700 mt-1">Credit Discipline Rule: Gross Payment Volume (₦12.0B) is pass-through volume and is NOT borrower revenue.</p>
+            </div>
+            <div>${badge(m.pmOutcome)}</div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 mt-6">
+            <!-- Left 7 Cols: Blue Inputs -->
+            <div class="xl:col-span-7 space-y-4">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D4ED8] bg-blue-50 px-3 py-2 rounded-lg border border-blue-200">Corporate Cash Flow &amp; Debt Service Inputs (Blue = Editable)</h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Requested Financing (NGN)</label>
+                  <input type="number" step="25000000" value="${pm.requestedFinancing}" oninput="state.payments360.requestedFinancing = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(pm.requestedFinancing)}</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Annual Gross Payment Volume — GPV (NGN)</label>
+                  <input type="number" step="500000000" value="${pm.annualGpv}" oninput="state.payments360.annualGpv = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(pm.annualGpv)} (Pass-through)</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Annual Net Fee Revenue (NGN)</label>
+                  <input type="number" step="10000000" value="${pm.netFeeRevenue}" oninput="state.payments360.netFeeRevenue = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(pm.netFeeRevenue)} (Take Rate: ${(m.pmTakeRate * 100).toFixed(2)}%)</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Annual EBITDA (NGN)</label>
+                  <input type="number" step="5000000" value="${pm.annualEbitda}" oninput="state.payments360.annualEbitda = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(pm.annualEbitda)}</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Cash Available for Debt Service — CADS (NGN)</label>
+                  <input type="number" step="5000000" value="${pm.annualCads}" oninput="state.payments360.annualCads = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(pm.annualCads)}</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Scheduled Annual Debt Service (NGN)</label>
+                  <input type="number" min="1" step="5000000" value="${pm.scheduledDebtService}" oninput="state.payments360.scheduledDebtService = Number(this.value); renderApp()" class="w-full px-3.5 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">${formatNGN(pm.scheduledDebtService)}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Green Formula Outputs & Routing -->
+            <div class="xl:col-span-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#047857]">DSCR &amp; Downside Stress Results</h3>
+                <button onclick="state.payments360.scheduledDebtService = 55000000; renderApp(); showToast('Resized Debt Service to ₦55M -> Stressed DSCR = 1.16x')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold cursor-pointer">
+                  Simulate Restructure (₦55M DS)
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl cell-green-calc">
+                  <div class="text-[10px] font-bold uppercase opacity-80">Net Take Rate</div>
+                  <div class="text-xl font-mono font-extrabold mt-0.5">${(m.pmTakeRate * 100).toFixed(2)}%</div>
+                  <div class="text-[10px] opacity-75">Net Fee / GPV</div>
+                </div>
+                <div class="p-3.5 rounded-xl ${m.pmBaseDscr >= 1 ? 'cell-green-calc' : 'bg-rose-50 border border-rose-300 text-rose-900'}">
+                  <div class="text-[10px] font-bold uppercase opacity-80">Base Corporate DSCR</div>
+                  <div class="text-2xl font-mono font-extrabold mt-0.5">${m.pmBaseDscr.toFixed(2)}x</div>
+                  <div class="text-[10px] opacity-75">CADS / Debt Service</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <label class="text-[10px] font-bold uppercase text-slate-500 block">Downside Haircut (%)</label>
+                  <input type="number" step="5" value="${pm.downsideHaircutPct}" oninput="state.payments360.downsideHaircutPct = Number(this.value); renderApp()" class="w-20 mt-1 px-2 py-0.5 rounded font-mono text-sm cell-blue-input" />
+                </div>
+                <div class="p-3.5 rounded-xl ${m.pmStressedDscr >= 1 ? 'cell-green-calc' : 'bg-rose-50 border border-rose-300 text-rose-900'}">
+                  <div class="text-[10px] font-bold uppercase opacity-80">Stressed DSCR</div>
+                  <div class="text-2xl font-mono font-extrabold mt-0.5">${m.pmStressedDscr.toFixed(2)}x</div>
+                  <div class="text-[10px] opacity-75">Stressed CADS: ${formatShortNGN(m.pmStressedCads)}</div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#0F2537] text-white text-xs space-y-2">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Payments360 Routing Conclusion</div>
+                <div>${badge(m.pmOutcome)}</div>
+                <p class="text-slate-200 leading-relaxed pt-1">${m.pmWhy}</p>
+                <p class="text-emerald-200"><strong>Next Action:</strong> ${m.pmNextAction}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fintech360 Platform & Operational Performance Metrics -->
+          <div class="mt-6 pt-6 border-t border-slate-200">
+            <h3 class="text-sm font-extrabold text-slate-900 mb-3">Fintech360 Platform Resilience &amp; Safeguarding Controls</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-4">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] font-bold text-slate-500">Payment Success</div>
+                <div class="text-base font-mono font-extrabold text-slate-900 mt-0.5">${pm.paymentSuccessRate}%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] font-bold text-slate-500">Platform Uptime</div>
+                <div class="text-base font-mono font-extrabold text-slate-900 mt-0.5">${pm.platformUptime}%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] font-bold text-slate-500">Active MSMEs</div>
+                <div class="text-base font-mono font-extrabold text-slate-900 mt-0.5">${formatInt(pm.activeMsmeMerchants)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] font-bold text-slate-500">12m Retention</div>
+                <div class="text-base font-mono font-extrabold text-slate-900 mt-0.5">${pm.msmeRetention12m}%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] font-bold text-slate-500">Settlement Excep.</div>
+                <div class="text-base font-mono font-extrabold text-slate-900 mt-0.5">${pm.settlementExceptionRate}%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] font-bold text-slate-500">Fraud Loss Rate</div>
+                <div class="text-base font-mono font-extrabold text-slate-900 mt-0.5">${pm.fraudLossRate}%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] font-bold text-slate-500">Top-10 Merchant Conc.</div>
+                <div class="text-base font-mono font-extrabold text-slate-900 mt-0.5">${pm.top10MerchantConcentration}%</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${[
+                { key: 'regulatoryPermissions', label: 'Regulatory permissions / CBN licensing' },
+                { key: 'cybersecurityReview', label: 'Cybersecurity and resilience audit' },
+                { key: 'settlementControls', label: 'Settlement & merchant fund safeguarding' }
+              ].map(ctrl => `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-800">${ctrl.label}</span>
+                  <div class="flex gap-1.5">
+                    ${['Pending', 'Verified', 'Issue'].map(st => {
+                      const act = pm[ctrl.key] === st;
+                      const cls = act
+                        ? (st === 'Verified' ? 'bg-emerald-600 text-white border-emerald-600' : (st === 'Issue' ? 'bg-rose-600 text-white border-rose-600' : 'bg-amber-500 text-white border-amber-500'))
+                        : 'bg-white text-slate-600 border-slate-300';
+                      return `<button onclick="state.payments360['${ctrl.key}'] = '${st}'; renderApp()" class="flex-1 py-1 rounded border text-[11px] font-bold cursor-pointer ${cls}">${st}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 5A: START & VENTURE PROFILE (01) ---
+    function renderSpineVentureProfile(m) {
+      const vp = state.spine.ventureProfile;
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-[#0F2537] text-white font-mono text-xs font-bold">START &amp; 01 VENTURE PROFILE</span>
+              <h2 class="text-xl font-extrabold text-slate-900 mt-1">Core Governance Spine — Applicant Intake &amp; Data Validation</h2>
+            </div>
+            <div>${badge(`${m.vpVerifiedCount}/5 Validation Items Verified`)}</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+            <div class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Applicant Entity Name</label>
+                <input type="text" value="${vp.applicant}" oninput="state.spine.ventureProfile.applicant = this.value" class="w-full px-3.5 py-2 rounded-xl text-sm cell-blue-input" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Business Model</label>
+                  <select onchange="state.spine.ventureProfile.businessModel = this.value; renderApp()" class="w-full px-3 py-2 rounded-xl text-xs cell-blue-input">
+                    ${['Payment infrastructure', 'Digital lending / credit', 'Commodity aggregation', 'Embedded finance'].map(o => `<option value="${o}" ${vp.businessModel === o ? 'selected' : ''}>${o}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">INNOVATE360 Pathway</label>
+                  <select onchange="state.spine.ventureProfile.pathway = this.value; renderApp()" class="w-full px-3 py-2 rounded-xl text-xs cell-blue-input">
+                    ${['Payment Enabler', 'Digital Lender', 'Commodity Aggregator', 'Embedded Finance Provider'].map(o => `<option value="${o}" ${vp.pathway === o ? 'selected' : ''}>${o}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Operating History (Years)</label>
+                  <input type="number" value="${vp.operatingHistoryYears}" oninput="state.spine.ventureProfile.operatingHistoryYears = Number(this.value)" class="w-full px-3 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Baseline Active MSMEs (Synced)</label>
+                  <input type="number" value="${state.payments360.activeMsmeMerchants}" oninput="state.payments360.activeMsmeMerchants = Number(this.value); renderApp()" class="w-full px-3 py-2 rounded-xl font-mono text-sm cell-blue-input" />
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Potential Facility Type</label>
+                <input type="text" value="${vp.potentialFacilityType}" oninput="state.spine.ventureProfile.potentialFacilityType = this.value" class="w-full px-3.5 py-2 rounded-xl text-sm cell-blue-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Primary Borrower Revenue Source</label>
+                <input type="text" value="${vp.revenueSource}" oninput="state.spine.ventureProfile.revenueSource = this.value" class="w-full px-3.5 py-2 rounded-xl text-sm cell-blue-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Proposed Use of Proceeds</label>
+                <input type="text" value="${vp.useOfProceeds}" oninput="state.spine.ventureProfile.useOfProceeds = this.value" class="w-full px-3.5 py-2 rounded-xl text-sm cell-blue-input" />
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-slate-900">5-Point Foundational Data Validation Checklist</h3>
+              <button onclick="state.spine.ventureProfile.validationChecklist.forEach(i => i.status = 'Verified'); renderApp(); showToast('All 5 Venture Profile validation items verified')" class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold cursor-pointer">
+                Verify All 5
+              </button>
+            </div>
+            <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+              ${vp.validationChecklist.map((item, idx) => `
+                <div class="px-4 py-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-800">${idx + 1}. ${item.label}</span>
+                  <div class="flex gap-1.5">
+                    ${['Pending', 'Verified', 'Incomplete'].map(st => {
+                      const act = item.status === st;
+                      const cls = act
+                        ? (st === 'Verified' ? 'bg-emerald-600 text-white border-emerald-600' : (st === 'Incomplete' ? 'bg-rose-600 text-white border-rose-600' : 'bg-amber-500 text-white border-amber-500'))
+                        : 'bg-white text-slate-600 border-slate-300';
+                      return `<button onclick="state.spine.ventureProfile.validationChecklist[${idx}].status = '${st}'; renderApp()" class="px-2.5 py-1 rounded border text-[11px] font-bold cursor-pointer ${cls}">${st}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 5B: ELIGIBILITY GATE (02) & RISK360 (03) ---
+    function renderSpineGateAndRisk(m) {
+      return `
+        <!-- 02 Eligibility Gate -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-[#0F2537] text-white font-mono text-xs font-bold">02 ELIGIBILITY GATE</span>
+              <h2 class="text-lg font-extrabold text-slate-900 mt-1">7 Mandatory Policy, Licensing &amp; KYC/AML Gates (${m.egYesCount}/7 Yes)</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              ${badge(m.egResult)}
+              <button onclick="state.spine.eligibilityGates.forEach(g => g.status = 'Yes'); renderApp(); showToast('All 7 Eligibility Gates confirmed Yes')" class="px-3 py-1.5 rounded-lg bg-[#0D6E4E] text-white text-xs font-bold cursor-pointer">
+                Mark All 7 Yes
+              </button>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-100 mt-3">
+            ${state.spine.eligibilityGates.map((g, idx) => `
+              <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-bold text-slate-800">0${idx + 1}. ${g.label}</span>
+                <div class="flex gap-1.5 shrink-0">
+                  ${['Pending', 'Yes', 'No'].map(opt => {
+                    const act = g.status === opt;
+                    const cls = act
+                      ? (opt === 'Yes' ? 'bg-emerald-600 text-white border-emerald-600' : (opt === 'No' ? 'bg-rose-600 text-white border-rose-600' : 'bg-amber-500 text-white border-amber-500'))
+                      : 'bg-white text-slate-600 border-slate-300';
+                    return `<button onclick="state.spine.eligibilityGates[${idx}].status = '${opt}'; renderApp()" class="px-3 py-1 rounded border text-xs font-bold cursor-pointer ${cls}">${opt}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 03 Risk360 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-[#0F2537] text-white font-mono text-xs font-bold">03 RISK360</span>
+              <h2 class="text-lg font-extrabold text-slate-900 mt-1">Evidence-Gated 5-Dimension Risk Assessment</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <span class="text-[10px] font-bold uppercase text-slate-400 block">Evidence Coverage: ${m.rkCoveragePct}%</span>
+                <span class="text-sm font-mono font-extrabold ${m.rkIndicator === 'INCOMPLETE EVIDENCE' ? 'text-amber-700' : 'text-emerald-700'}">${m.rkIndicator}</span>
+              </div>
+              <button onclick="state.spine.risk360.dimensions.forEach(d => d.evidence = 'Verified'); renderApp(); showToast('All 5 Risk360 dimensions verified')" class="px-3 py-1.5 rounded-lg bg-[#0D6E4E] text-white text-xs font-bold cursor-pointer">
+                Verify All 5
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto mt-4 border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase text-slate-600 border-b border-slate-200">
+                  <th class="py-2.5 px-4">Risk Dimension</th>
+                  <th class="py-2.5 px-3 text-right">Weight</th>
+                  <th class="py-2.5 px-3 text-center">Rating (1–5)</th>
+                  <th class="py-2.5 px-3 text-center">Evidence Status</th>
+                  <th class="py-2.5 px-4 text-right">Weighted Contribution</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${m.rkRows.map((r, idx) => `
+                  <tr>
+                    <td class="py-3 px-4 font-bold text-slate-800">${r.name}</td>
+                    <td class="py-3 px-3 text-right font-mono">${(r.weight * 100).toFixed(0)}%</td>
+                    <td class="py-3 px-3 text-center">
+                      <select onchange="state.spine.risk360.dimensions[${idx}].rating = Number(this.value); renderApp()" class="px-2 py-1 rounded font-mono text-xs cell-blue-input">
+                        ${[1, 2, 3, 4, 5].map(v => `<option value="${v}" ${r.rating === v ? 'selected' : ''}>${v} / 5</option>`).join('')}
+                      </select>
+                    </td>
+                    <td class="py-3 px-3 text-center">
+                      <div class="inline-flex gap-1">
+                        ${['Pending', 'Verified'].map(st => {
+                          const act = r.evidence === st;
+                          return `<button onclick="state.spine.risk360.dimensions[${idx}].evidence = '${st}'; renderApp()" class="px-2.5 py-1 rounded border text-[11px] font-bold cursor-pointer ${act ? (st === 'Verified' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-amber-500 text-white border-amber-500') : 'bg-white text-slate-600 border-slate-300'}">${st}</button>`;
+                        }).join('')}
+                      </div>
+                    </td>
+                    <td class="py-3 px-4 text-right font-mono font-extrabold ${r.contrib !== null ? 'text-emerald-700' : 'text-slate-400'}">
+                      ${r.contrib !== null ? r.contrib.toFixed(2) : '—'}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 5C: STRUCTURE360 (04) ---
+    function renderSpineStructure(m) {
+      const st = state.spine.structure360;
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-[#0F2537] text-white font-mono text-xs font-bold">04 STRUCTURE360</span>
+              <h2 class="text-xl font-extrabold text-slate-900 mt-1">Indicative Facility Structuring &amp; Ring-Fencing Controls</h2>
+            </div>
+            <div>${badge(m.stDecisionStatus)}</div>
+          </div>
+
+          <div class="mt-5 p-4 rounded-xl cell-green-calc flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase opacity-80">Dynamic Indicative Product (Pathway: ${state.spine.ventureProfile.pathway})</div>
+              <div class="text-base font-extrabold mt-0.5">${m.stIndicativeProduct}</div>
+            </div>
+            <span class="text-xs font-mono font-bold">Eligibility: ${m.egResult}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Indicative Tenor</label>
+              <input type="text" value="${st.indicativeTenor}" oninput="state.spine.structure360.indicativeTenor = this.value" class="w-full px-3.5 py-2 rounded-xl text-xs cell-blue-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Disbursement Control</label>
+              <input type="text" value="${st.disbursementControl}" oninput="state.spine.structure360.disbursementControl = this.value" class="w-full px-3.5 py-2 rounded-xl text-xs cell-blue-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Ring-Fenced Collection Control</label>
+              <input type="text" value="${st.collectionControl}" oninput="state.spine.structure360.collectionControl = this.value" class="w-full px-3.5 py-2 rounded-xl text-xs cell-blue-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Key Exposure Covenants</label>
+              <input type="text" value="${st.keyExposureControls}" oninput="state.spine.structure360.keyExposureControls = this.value" class="w-full px-3.5 py-2 rounded-xl text-xs cell-blue-input" />
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-slate-900">5 Term Sheet &amp; Legal Prerequisites (${m.tsYesCount}/5 Yes)</h3>
+              <button onclick="state.spine.structure360.termSheetChecks.forEach(c => c.status = 'Yes'); renderApp(); showToast('All 5 Term Sheet prerequisites confirmed Yes')" class="px-3 py-1 rounded-lg bg-[#0D6E4E] text-white text-xs font-bold cursor-pointer">
+                Confirm All 5 Yes
+              </button>
+            </div>
+            <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+              ${st.termSheetChecks.map((chk, idx) => `
+                <div class="px-4 py-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-800">TS${idx + 1}. ${chk.label}</span>
+                  <div class="flex gap-1.5">
+                    ${['Pending', 'Yes', 'No'].map(opt => {
+                      const act = chk.status === opt;
+                      const cls = act
+                        ? (opt === 'Yes' ? 'bg-emerald-600 text-white border-emerald-600' : (opt === 'No' ? 'bg-rose-600 text-white border-rose-600' : 'bg-amber-500 text-white border-amber-500'))
+                        : 'bg-white text-slate-600 border-slate-300';
+                      return `<button onclick="state.spine.structure360.termSheetChecks[${idx}].status = '${opt}'; renderApp()" class="px-3 py-1 rounded border text-xs font-bold cursor-pointer ${cls}">${opt}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 5D: IMPACT360 (05) & IMPACTTRACE (06) ---
+    function renderSpineImpactAndTrace(m) {
+      const it = state.spine.impactTrace;
+      return `
+        <!-- 05 Impact360 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-[#0F2537] text-white font-mono text-xs font-bold">05 IMPACT360</span>
+              <h2 class="text-lg font-extrabold text-slate-900 mt-1">MSME Baseline vs. Pilot Targets (+${m.imGrowthPct.toFixed(1)}% Illustrative Active Growth)</h2>
+            </div>
+          </div>
+          <div class="overflow-x-auto mt-4 border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase text-slate-600 border-b border-slate-200">
+                  <th class="py-2.5 px-4">MSME Indicator</th>
+                  <th class="py-2.5 px-4 text-right">Baseline</th>
+                  <th class="py-2.5 px-4 text-right">Pilot Target</th>
+                  <th class="py-2.5 px-4 text-right">Proposed Change</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${m.imRows.map((row, idx) => `
+                  <tr>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">${row.label}</td>
+                    <td class="py-2.5 px-4 text-right">
+                      <input type="number" value="${row.baseline}" oninput="if(${idx}===0){state.payments360.activeMsmeMerchants=Number(this.value);}else{state.spine.impact360.metrics[${idx}].baseline=Number(this.value);} renderApp()" class="w-28 text-right px-2.5 py-1 rounded font-mono text-xs cell-blue-input" />
+                    </td>
+                    <td class="py-2.5 px-4 text-right">
+                      <input type="number" value="${row.target}" oninput="state.spine.impact360.metrics[${idx}].target = Number(this.value); renderApp()" class="w-28 text-right px-2.5 py-1 rounded font-mono text-xs cell-blue-input" />
+                    </td>
+                    <td class="py-2.5 px-4 text-right font-mono font-extrabold text-emerald-700">+${formatInt(row.change)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 06 ImpactTrace -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-[#0D6E4E] text-white font-mono text-xs font-bold">06 IMPACTTRACE</span>
+              <h2 class="text-lg font-extrabold text-slate-900 mt-1">Counterfactual Additionality &amp; 7-Row MSME Outcome Evidence Chain</h2>
+            </div>
+            <div>${badge(m.itStatus)}</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-4">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="text-[10px] font-bold uppercase text-slate-500 block">Without-DBN Expansion</label>
+              <input type="number" value="${it.withoutDbnExpansion}" oninput="state.spine.impactTrace.withoutDbnExpansion = Number(this.value); renderApp()" class="w-full mt-1 px-2.5 py-1 rounded font-mono text-sm cell-blue-input" />
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <label class="text-[10px] font-bold uppercase text-slate-500 block">With-DBN Expansion</label>
+              <input type="number" value="${it.withDbnExpansion}" oninput="state.spine.impactTrace.withDbnExpansion = Number(this.value); renderApp()" class="w-full mt-1 px-2.5 py-1 rounded font-mono text-sm cell-blue-input" />
+            </div>
+            <div class="p-3.5 rounded-xl cell-green-calc">
+              <div class="text-[10px] font-bold uppercase opacity-80">Potential Incremental Reach</div>
+              <div class="text-xl font-mono font-extrabold mt-1">+${formatInt(m.itPotentialIncremental)} MSMEs</div>
+              <div class="text-[10px] opacity-75">With-DBN minus Without-DBN</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-500 mb-1.5">Attribution Evidence</div>
+              <div class="flex gap-1">
+                ${['Pending', 'Verified'].map(st => {
+                  const act = it.attributionEvidenceStatus === st;
+                  return `<button onclick="state.spine.impactTrace.attributionEvidenceStatus = '${st}'; renderApp()" class="flex-1 py-1 rounded border text-[11px] font-bold cursor-pointer ${act ? (st === 'Verified' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-amber-500 text-white border-amber-500') : 'bg-white text-slate-600 border-slate-300'}">${st}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto mt-5 border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase text-slate-600 border-b border-slate-200">
+                  <th class="py-2.5 px-4">Outcome Metric</th>
+                  <th class="py-2.5 px-3 text-right">Baseline</th>
+                  <th class="py-2.5 px-3 text-right">Target</th>
+                  <th class="py-2.5 px-3 text-right">Observed Cohort</th>
+                  <th class="py-2.5 px-3 text-center">Verified?</th>
+                  <th class="py-2.5 px-4 text-right">Indicative Incremental</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${m.itOutcomeRows.map((row, idx) => `
+                  <tr>
+                    <td class="py-2.5 px-4 font-bold text-slate-800">${row.metric}</td>
+                    <td class="py-2.5 px-3 text-right font-mono">${formatInt(row.baseline)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono">${formatInt(row.target)}</td>
+                    <td class="py-2.5 px-3 text-right">
+                      <input type="number" value="${row.observed}" oninput="state.spine.impactTrace.outcomeChain[${idx}].observed = Number(this.value); renderApp()" class="w-24 text-right px-2 py-1 rounded font-mono text-xs cell-blue-input" />
+                    </td>
+                    <td class="py-2.5 px-3 text-center">
+                      <select onchange="state.spine.impactTrace.outcomeChain[${idx}].verified = this.value; renderApp()" class="px-2 py-1 rounded border border-slate-300 text-xs font-bold bg-white">
+                        <option value="Pending" ${row.verified === 'Pending' ? 'selected' : ''}>Pending</option>
+                        <option value="Yes" ${row.verified === 'Yes' ? 'selected' : ''}>Yes</option>
+                        <option value="No" ${row.verified === 'No' ? 'selected' : ''}>No</option>
+                      </select>
+                    </td>
+                    <td class="py-2.5 px-4 text-right font-mono font-extrabold ${row.indicativeIncremental > 0 ? 'text-emerald-700' : 'text-slate-400'}">
+                      ${formatInt(row.indicativeIncremental)}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 5E: DECISION360 & CONTINUOUS MONITORING (07) ---
+    function renderSpineDecision360(m) {
+      const mon = state.spine.monitoring;
+      return `
+        <!-- Top Readiness Conclusion Banner -->
+        <div class="bg-[#0F2537] text-white rounded-2xl p-6 shadow-md border border-slate-700">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-mono text-xs font-bold">07 DECISION360 EXECUTIVE SYNTHESIS</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">${m.decReadiness}</h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1"><strong>Indicative Funding Recommendation:</strong> ${m.decFundingRec}</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-4 border border-white/15 shrink-0 text-xs space-y-1 font-mono">
+              <div>Eligibility Gate: <strong>${m.egResult} (${m.egYesCount}/7)</strong></div>
+              <div>Corporate DSCR: <strong>${m.pmBaseDscr.toFixed(2)}x Base / ${m.pmStressedDscr.toFixed(2)}x Stress</strong></div>
+              <div>Risk360 Evidence: <strong>${m.rkCoveragePct}% (${m.rkIndicator})</strong></div>
+              <div>Term Sheet Checks: <strong>${m.tsYesCount}/5 Yes</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Risk-Based Continuous Monitoring & External Verification -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left 6 Cols: Risk-Based Continuous Monitoring -->
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Risk-Based Continuous Monitoring</h3>
+                <p class="text-xs text-slate-500">Automated post-disbursement surveillance &amp; escalation engine</p>
+              </div>
+              <div>${badge(m.monEscalation)}</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="text-[10px] font-bold uppercase text-slate-500 block">Monitoring Frequency</label>
+                <select onchange="state.spine.monitoring.frequency = this.value; renderApp()" class="w-full mt-1 px-2.5 py-1 rounded text-xs cell-blue-input">
+                  ${['Monthly', 'Quarterly', 'Bi-Weekly'].map(f => `<option value="${f}" ${mon.frequency === f ? 'selected' : ''}>${f}</option>`).join('')}
+                </select>
+              </div>
+              <div class="p-3 rounded-xl cell-green-calc">
+                <div class="text-[10px] font-bold uppercase opacity-80">Escalation Trigger Rule</div>
+                <div class="text-xs font-extrabold mt-1">Alert &rarr; Immediate Escalation<br>Pending &rarr; Review Required</div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              ${[
+                { key: 'covenantStatus', label: 'DSCR & Liquidity Covenant Compliance' },
+                { key: 'settlementStatus', label: 'Ring-Fenced Settlement & Safeguarding Audit' },
+                { key: 'parOrFraudStatus', label: 'Portfolio PAR30 / Platform Fraud Threshold' }
+              ].map(item => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-800">${item.label}</span>
+                  <div class="flex gap-1.5">
+                    ${['Normal', 'Pending', 'Alert'].map(st => {
+                      const act = mon[item.key] === st;
+                      const cls = act
+                        ? (st === 'Normal' ? 'bg-emerald-600 text-white border-emerald-600' : (st === 'Alert' ? 'bg-rose-600 text-white border-rose-600' : 'bg-amber-500 text-white border-amber-500'))
+                        : 'bg-white text-slate-600 border-slate-300';
+                      return `<button onclick="state.spine.monitoring['${item.key}'] = '${st}'; renderApp()" class="px-2.5 py-1 rounded border text-[11px] font-bold cursor-pointer ${cls}">${st}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Right 6 Cols: External Verification & Aggregator Combined Block -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900">External Verification &amp; Ecosystem Intelligence</h3>
+                  <p class="text-xs text-slate-500">3-point third-party registry, licensing &amp; bureau verification (${m.extVerifiedCount}/3)</p>
+                </div>
+                <button onclick="state.spine.monitoring.externalVerification.forEach(e => e.status = 'Verified'); renderApp(); showToast('All 3 External Verification checks marked Verified')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold cursor-pointer">
+                  Verify All 3
+                </button>
+              </div>
+              ${mon.externalVerification.map((ev, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-800">${idx + 1}. ${ev.label}</span>
+                  <div class="flex gap-1.5">
+                    ${['Pending', 'Verified', 'Issue'].map(st => {
+                      const act = ev.status === st;
+                      const cls = act
+                        ? (st === 'Verified' ? 'bg-emerald-600 text-white border-emerald-600' : (st === 'Issue' ? 'bg-rose-600 text-white border-rose-600' : 'bg-amber-500 text-white border-amber-500'))
+                        : 'bg-white text-slate-600 border-slate-300';
+                      return `<button onclick="state.spine.monitoring.externalVerification[${idx}].status = '${st}'; renderApp()" class="px-2.5 py-1 rounded border text-[11px] font-bold cursor-pointer ${cls}">${st}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Aggregator Credit + Ecosystem Impact Summary Block -->
+            <div class="rounded-2xl cell-green-calc p-5 space-y-2">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider">Aggregator Pathway Cross-Link Summary</div>
+              <div class="text-sm font-extrabold">${m.agCombinedAssessment}</div>
+              <p class="text-xs opacity-90">Arzikin Noma FY2024 Audited Turnover: ${formatNGN(m.turnover24)} | Stressed DSCR: ${m.agStressedDscr !== null ? m.agStressedDscr.toFixed(2) + 'x' : 'N/A'} | Smallholder Reach: ${formatInt(state.aggregatorImpact.scaleIndicators[0].value)} farmers (${m.womenSharePct.toFixed(1)}% women).</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 6A: GLOSSARY & DECISIONS (23 TERMS) ---
+    function renderGlossary() {
+      const q = (state.glossarySearch || '').toLowerCase();
+      const filtered = GLOSSARY_TERMS.filter(item =>
+        item.term.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.def.toLowerCase().includes(q)
+      );
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-[#0F2537] text-white font-mono text-xs font-bold">GLOSSARY &amp; DECISIONS</span>
+              <h2 class="text-xl font-extrabold text-slate-900 mt-1">Plain-Language Definitions &amp; Routing Outcomes (${filtered.length} of 23)</h2>
+            </div>
+            <div class="w-full sm:w-80">
+              <input type="text" placeholder="Search terms (e.g., DSCR, HOLD, PAR30)..." value="${state.glossarySearch}" oninput="state.glossarySearch = this.value; renderApp()" class="w-full px-3.5 py-2 rounded-xl text-xs cell-blue-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+            ${filtered.map(item => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-sm font-extrabold text-[#0F2537]">${item.term}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold uppercase">${item.category}</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">${item.def}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 6B: RISK MODEL COMPARISON ---
+    function renderRiskComparison() {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="px-6 py-5 bg-[#0F2537] text-white">
+            <span class="px-2.5 py-0.5 rounded bg-emerald-500 text-[#0F2537] text-[10px] font-extrabold uppercase tracking-wider">RISK MODEL COMPARISON</span>
+            <h2 class="text-xl font-extrabold mt-1">Benchmarking DBN INNOVATE360 Against Legacy Credit &amp; Impact Rubrics</h2>
+            <p class="text-xs text-slate-300 mt-1">How INNOVATE360 addresses structural blind spots in traditional banking, VC, and headline-reach models</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                  <th class="py-3.5 px-5 w-1/4">Corporate / Fintech Rating Model Reference</th>
+                  <th class="py-3.5 px-5 w-1/3">Structural Limitation for DFI Ecosystem Lending</th>
+                  <th class="py-3.5 px-5">DBN INNOVATE360 Version 11 Prototype Response</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${RISK_MODEL_COMPARISON.map(row => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-4 px-5 font-extrabold text-slate-900 align-top">${row.ref}</td>
+                    <td class="py-4 px-5 text-xs text-rose-900 bg-rose-50/40 align-top leading-relaxed">${row.limitation}</td>
+                    <td class="py-4 px-5 text-xs text-emerald-950 bg-emerald-50/40 font-medium align-top leading-relaxed">${row.response}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MODULE 6C: MODEL GUIDE (ALL 22 SHEETS) ---
+    function renderModelGuide() {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="px-6 py-5 bg-[#0F2537] text-white">
+            <span class="px-2.5 py-0.5 rounded bg-white/15 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">MODEL GUIDE • VERSION 11</span>
+            <h2 class="text-xl font-extrabold mt-1">Complete 22-Sheet Workbook Architecture &amp; Formula Lineage</h2>
+            <p class="text-xs text-slate-300 mt-1">Every tab from 'Copy of DBN INNOVATE360 Version 11 onose.xlsx' mapped to its interactive module</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                  <th class="py-3 px-4">Sheet #</th>
+                  <th class="py-3 px-4">Workbook Tab Name</th>
+                  <th class="py-3 px-4">Workbench Location</th>
+                  <th class="py-3 px-4">Analytical &amp; Governance Function</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${ALL_22_SHEETS.map(s => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono text-xs font-bold text-slate-500">${s.num}</td>
+                    <td class="py-2.5 px-4 font-mono font-extrabold text-[#0F2537]">${s.name}</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold">${s.module}</span></td>
+                    <td class="py-2.5 px-4 text-xs text-slate-600">${s.role}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. MASTER RENDER & EXPORT / PRINT HANDLERS
+    // =========================================================================
+    function renderApp() {
+      const m = computeAllFormulas();
+      renderNavigation();
+
+      const main = document.getElementById('main-workspace');
+      switch (state.activeSubtab) {
+        case 'demo_dashboard': main.innerHTML = renderDemoDashboard(m); break;
+        case 'gates_impact_matrix': main.innerHTML = renderGatesAndImpactMatrix(m); break;
+        case 'intervention360': main.innerHTML = renderIntervention360(); break;
+        case 'aggregator360': main.innerHTML = renderAggregator360(m); break;
+        case 'arzikin_actuals': main.innerHTML = renderArzikinActuals(m); break;
+        case 'aggregator_impact': main.innerHTML = renderAggregatorImpact(m); break;
+        case 'lender360': main.innerHTML = renderLender360(m); break;
+        case 'payments360': main.innerHTML = renderPayments360(m); break;
+        case 'spine_overview': main.innerHTML = renderSpineVentureProfile(m); break;
+        case 'spine_gate_risk': main.innerHTML = renderSpineGateAndRisk(m); break;
+        case 'spine_structure': main.innerHTML = renderSpineStructure(m); break;
+        case 'spine_impact': main.innerHTML = renderSpineImpactAndTrace(m); break;
+        case 'spine_decision': main.innerHTML = renderSpineDecision360(m); break;
+        case 'glossary': main.innerHTML = renderGlossary(); break;
+        case 'risk_comparison': main.innerHTML = renderRiskComparison(); break;
+        case 'model_guide': main.innerHTML = renderModelGuide(); break;
+        default: main.innerHTML = renderDemoDashboard(m);
+      }
+    }
+
+    function openExportModal() {
+      const m = computeAllFormulas();
+      const exportPayload = {
+        governanceBanner: 'PROTOTYPE DECISION-SUPPORT & ROUTING TOOL | Numerical scenarios are illustrative unless explicitly tagged AUDITED ACTUAL. Not DBN policy, a credit rating, or an approval.',
+        workbookVersion: 'DBN INNOVATE360 Version 11 (All 22 Sheets)',
+        exportedAt: new Date().toISOString(),
+        activeScenario: state.activeScenario,
+        pathwayComparisonSummary: {
+          arzikinNoma_Aggregator: {
+            auditedFY24TurnoverNGN: m.turnover24,
+            auditedFY24OperatingCashFlowNGN: m.ocf24,
+            proposedFacilityNGN: state.aggregator360.proposedFacility,
+            projectedFacilityCfadsNGN: m.agHasCfads ? m.agCfads : 'NOT YET CALCULABLE',
+            baseDscr: m.agBaseDscr !== null ? Number(m.agBaseDscr.toFixed(2)) : 'NOT YET CALCULABLE',
+            stressedDscr: m.agStressedDscr !== null ? Number(m.agStressedDscr.toFixed(2)) : 'NOT YET CALCULABLE',
+            outcome: m.agOutcome,
+            ecosystemImpactScore: `${m.vcTotalPoints}/39 (${m.serviceBreadthScore}/100 - ${m.impactBand})`
+          },
+          sycamoreNG_DigitalLender: {
+            requestedFundingNGN: state.lender360.requestedFunding,
+            grossLoanBookNGN: state.lender360.grossLoanBook,
+            par30Pct: state.lender360.par30Pct,
+            npl90Pct: state.lender360.npl90Pct,
+            scaledAnnualDebtServiceNGN: Math.round(m.lnScaledDebtService),
+            baseCoverage: Number(m.lnBaseCoverage.toFixed(2)),
+            stressedCoverage: Number(m.lnStressedCoverage.toFixed(2)),
+            outcome: m.lnOutcome
+          },
+          railsBridge_PaymentInfra: {
+            requestedFinancingNGN: state.payments360.requestedFinancing,
+            annualGpvPassThroughNGN: m.pmGpv,
+            annualNetFeeRevenueNGN: m.pmNetFee,
+            netTakeRatePct: Number((m.pmTakeRate * 100).toFixed(2)),
+            baseDscr: Number(m.pmBaseDscr.toFixed(2)),
+            stressedDscr: Number(m.pmStressedDscr.toFixed(2)),
+            outcome: m.pmOutcome
+          }
+        },
+        governanceSpineSummary: {
+          eligibilityGate: `${m.egResult} (${m.egYesCount}/7)`,
+          risk360EvidenceCoveragePct: m.rkCoveragePct,
+          risk360Indicator: m.rkIndicator,
+          structure360Status: m.stDecisionStatus,
+          impactTraceCounterfactualReach: m.itPotentialIncremental,
+          decision360Readiness: m.decReadiness,
+          continuousMonitoringEscalation: m.monEscalation
+        }
+      };
+
+      document.getElementById('export-json-textarea').value = JSON.stringify(exportPayload, null, 2);
+      document.getElementById('copy-status').classList.add('hidden');
+      const modal = document.getElementById('export-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeExportModal() {
+      const modal = document.getElementById('export-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyExportJson() {
+      const ta = document.getElementById('export-json-textarea');
+      ta.select();
+      document.execCommand('copy');
+      document.getElementById('copy-status').classList.remove('hidden');
+      showToast('Version 11 JSON payload copied to clipboard');
+    }
+
+    function printExecutiveBrief() {
+      closeExportModal();
+      switchSubtab('demo_dashboard');
+      setTimeout(() => window.print(), 250);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
