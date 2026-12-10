@@ -1,0 +1,2816 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head><meta name="ms-sp-authoring-source" content="agent"><style data-sp-site-theme>:root{--colorBrandBackground:#0078d4;--colorBrandBackgroundHover:#106ebe;--colorBrandBackground2:#eff6fc;--colorBrandForeground1:#0078d4;--colorNeutralForeground1:#323130;--colorNeutralForeground2:#605e5c;--colorNeutralForegroundOnBrand:#ffffff;--colorNeutralBackground1:#ffffff;--colorNeutralBackground2:#faf9f8;--colorNeutralStroke1:#d2d0ce;--fontFamily:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DBN INNOVATE360 | Credit Assessment</title>
+
+<style>
+:root {
+    --primary: #102b46;
+    --accent: #007d87;
+    --background: #f3f7fa;
+    --border: #dce6ec;
+    --text: #142b42;
+    --muted: #627789;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+header small {
+    color: #b6d8de;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    min-height: calc(100vh - 80px);
+}
+
+.sidebar {
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 20px 12px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 5px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+    font-weight: 600;
+    color: #32495a;
+    cursor: pointer;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #e2f3f2;
+    color: var(--accent);
+}
+
+main {
+    padding: 25px;
+    max-width: 1450px;
+    width: 100%;
+    margin: auto;
+}
+
+h2 {
+    margin: 8px 0;
+    font-size: 27px;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+    align-items: center;
+}
+
+button,
+select,
+input,
+textarea {
+    font-family: inherit;
+}
+
+.toolbar button,
+.toolbar select,
+.action {
+    padding: 10px 14px;
+    border: 1px solid #c6d6df;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.primary {
+    background: var(--accent) !important;
+    color: white !important;
+    border-color: var(--accent) !important;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    margin-top: 17px;
+}
+
+.three-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e9ed;
+    border-radius: 13px;
+    padding: 20px;
+    box-shadow: 0 3px 12px #15334a08;
+}
+
+.section {
+    margin-top: 18px;
+}
+
+.metric-label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.metric-value {
+    font-size: 25px;
+    font-weight: 750;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.warning {
+    background: #fff4db;
+    border: 1px solid #efd49a;
+    color: #745019;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 18px 0;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #c9d7e0;
+    border-radius: 8px;
+    background: #f6f9ff;
+    color: var(--text);
+}
+
+.field textarea {
+    min-height: 100px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 155px;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eaf0f3;
+}
+
+.row select {
+    padding: 9px;
+    border: 1px solid #cbd9df;
+    border-radius: 7px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 750;
+    background: #fff1d5;
+    color: #84550c;
+}
+
+.badge.good {
+    background: #e0f4e9;
+    color: #17623b;
+}
+
+.badge.bad {
+    background: #fde6e5;
+    color: #a12c25;
+}
+
+.badge.neutral {
+    background: #e6f1f5;
+    color: #28576e;
+}
+
+.case-button {
+    width: 100%;
+    text-align: left;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.case-button:hover {
+    border-color: var(--accent);
+}
+
+.case-button strong {
+    display: block;
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eaf0f3;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e6edf1;
+}
+
+th {
+    background: #edf6f6;
+}
+
+footer {
+    margin-top: 30px;
+    color: #70818b;
+    font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .two-columns,
+    .three-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        display: flex;
+        overflow-x: auto;
+        padding: 8px;
+    }
+
+    .sidebar button {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media print {
+    .sidebar,
+    .toolbar {
+        display: none;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .card {
+        break-inside: avoid;
+    }
+}
+
+.impact-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px; }
+.impact-tabs button { border:1px solid var(--border); background:#fff; color:var(--text); padding:9px 13px; border-radius:7px; cursor:pointer; }
+.impact-tabs button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.impact-panel[hidden] { display:none; }
+/* MSME Outcome Evidence Chain — editable cells */
+.oc-table th:nth-child(n+2):nth-child(-n+4), .oc-table th:nth-child(6),
+.oc-table td:nth-child(n+2):nth-child(-n+4), .oc-table td:nth-child(6) { text-align:right; font-variant-numeric:tabular-nums; }
+.oc-table th:nth-child(5), .oc-table td:nth-child(5) { text-align:center; }
+.oc-table tbody tr { transition:background .15s; }
+.oc-table tbody tr:hover { background:#f8fbfc; }
+.oc-table td:first-child { font-weight:600; }
+.oc-table td:last-child { color:var(--muted); }
+.oc-table td[contenteditable] { cursor:text; background:#f6fafb; box-shadow:inset 0 0 0 1px #d9e5ea, inset 0 0 0 4px #fff; transition:box-shadow .15s, background .15s; }
+.oc-table td[contenteditable]:hover { background:#fff; box-shadow:inset 0 0 0 1px #9fc7cc, inset 0 0 0 4px #fff; }
+.oc-table td[contenteditable]:focus { outline:none; background:#fff; box-shadow:inset 0 0 0 2px var(--accent), inset 0 0 0 5px #e3f3f4; }
+.oc-table td[data-status] { font-weight:600; font-size:12px; }
+.oc-table td[data-status="pending"] { color:#8a5a00; background:#fff6dc; }
+.oc-table td[data-status="verified"] { color:#13693b; background:#e5f6ec; }
+.oc-table td[data-status="other"] { color:#5b6b78; background:#eef2f5; }
+.oc-status-select { width:100%; min-width:110px; padding:7px; border:1px solid #cbd9df; border-radius:6px; background:transparent; color:inherit; font:inherit; font-weight:600; cursor:pointer; }
+.oc-table td[data-oc-col="5"], .oc-table td.oc-derived { font-weight:700; color:var(--accent); border-radius:4px; }
+.oc-table td.oc-flash { animation:ocFlash .7s ease-out; }
+@keyframes ocFlash { from { background:#d4f0f1; } to { background:transparent; } }
+#outcomeChainNote strong, #impactTargetsNote strong { color:var(--text); }
+.status-callout { border-left:5px solid #d39b00; background:#fff8df; padding:14px 16px; border-radius:6px; margin:14px 0; }
+.integrity-list { margin:8px 0 0; padding-left:20px; }
+@media (prefers-color-scheme: dark) { .impact-tabs button { background:#17344f; color:#f2f7fa; } .status-callout { background:#4a3b13; color:#fff; } }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>DBN INNOVATE360</h1>
+        <small>Credit Assessment Workspace</small>
+    </div>
+
+    <span class="badge">
+        DEMONSTRATION PROTOTYPE
+    </span>
+</header>
+
+<div class="layout">
+
+    <nav class="sidebar" id="navigation"></nav>
+
+    <main>
+
+        <h2 id="pageTitle">Portfolio Dashboard</h2>
+
+        <div class="subtitle" id="pageSubtitle">
+            Credit assessment and decision support
+        </div>
+
+        <div class="warning">
+            This application is a demonstration prototype.
+            Preloaded financial information and assessment
+            thresholds are illustrative and do not constitute
+            approved DBN credit policy.
+        </div>
+
+        <div class="toolbar">
+
+            <label for="caseSelect">Active case:</label>
+
+            <select id="caseSelect"></select>
+
+            <button class="primary" id="newCase">
+                + New Application
+            </button>
+
+            <button id="saveData">
+                Save
+            </button>
+
+            <button id="exportData">
+                Export JSON
+            </button>
+
+            <button id="importData">
+                Import JSON
+            </button>
+
+            <input
+                type="file"
+                id="importFile"
+                accept="application/json"
+                hidden
+            >
+
+            <button id="printReport">
+                Print Report
+            </button>
+
+        </div>
+
+        <div id="content"></div>
+
+        <footer>
+            DBN INNOVATE360 | Credit Assessment Prototype.
+            Browser-based demonstration only.
+            No formal credit approval is generated.
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+/* =====================================================
+   APPLICATION CONFIGURATION
+===================================================== */
+
+const pathways = {
+    aggregator: "Ecosystem Aggregator",
+    lender: "Digital Lender",
+    payments: "Payment Infrastructure"
+};
+
+const pages = {
+    dashboard: "Portfolio Dashboard",
+    profile: "Venture Profile",
+    eligibility: "Eligibility Gate",
+    financial: "Financial Assessment",
+    risk: "Risk360",
+    impact: "Impact360",
+    impactEvidence: "Impact Evidence & Trace",
+    structure: "Structure360",
+    decision: "Decision360"
+};
+
+const eligibilityChecks = [
+    "Applicant and mandate eligibility",
+    "Permitted financing channel",
+    "Regulatory and licensing requirements",
+    "KYC, AML and sanctions screening",
+    "Environmental and social screening",
+    "Minimum documentation",
+    "Credit policy and risk appetite alignment"
+];
+
+const riskDimensions = [
+    "Financial and debt-service capacity",
+    "Business-model economics",
+    "Operational resilience",
+    "Regulatory and governance controls",
+    "Development impact"
+];
+
+const riskWeights = [
+    0.30,
+    0.25,
+    0.20,
+    0.15,
+    0.10
+];
+
+const pathwayChecks = {
+    aggregator: [
+        "Offtake contracts verified",
+        "Farmer and crop information verified",
+        "Collateral or guarantee validated"
+    ],
+
+    lender: [
+        "Loan portfolio data verified",
+        "MSME financing end-use verified",
+        "Regulatory eligibility confirmed"
+    ],
+
+    payments: [
+        "Settlement and safeguarding controls",
+        "CBN licensing and compliance",
+        "MSME impact attribution"
+    ]
+};
+
+const diligenceChecks = [
+    "Cash-flow and debt-service validation",
+    "Regulatory and settlement controls",
+    "Security and legal enforceability",
+    "Cybersecurity and operational resilience",
+    "Use of proceeds and additionality"
+];
+
+
+/* =====================================================
+   DEMONSTRATION DATA
+===================================================== */
+
+function createCase(
+    id,
+    name,
+    pathway,
+    amount,
+    financials
+) {
+
+    return {
+        id,
+        name,
+        pathway,
+        amount,
+
+        sector: "",
+        purpose: "",
+        history: 0,
+
+        financials,
+
+        eligibility: Array(7).fill("Pending"),
+
+        pathwayEvidence: Array(3).fill("Pending"),
+
+        riskRatings: [3, 3, 3, 3, 3],
+
+        riskEvidence: Array(5).fill("Pending"),
+
+        diligence: Array(5).fill("Pending"),
+
+        impact: {
+            baseline: 0,
+            target: 0,
+            observed: 0,
+            withoutIntervention: 0,
+            verification: "Pending"
+        },
+
+        notes: ""
+    };
+}
+
+const defaultCases = [
+
+    createCase(
+        "AG-001",
+        "Arzikin Noma (Scenario)",
+        "aggregator",
+        2000000000,
+        {
+            cfads: 900000000,
+            debtService: 500000000,
+            haircut: 20,
+            farmers: 10013
+        }
+    ),
+
+    createCase(
+        "DL-001",
+        "Sycamore (Scenario)",
+        "lender",
+        500000000,
+        {
+            loanBook: 13440000000,
+            par30: 8.5,
+            npl90: 4.8,
+            income: 6080000000,
+            losses: 1200000000,
+            costs: 3950000000,
+            debtService: 413793103,
+            lossUplift: 35
+        }
+    ),
+
+    createCase(
+        "PM-001",
+        "RailsBridge (Fictional)",
+        "payments",
+        750000000,
+        {
+            paymentVolume: 12000000000,
+            feeRevenue: 480000000,
+            cfads: 80000000,
+            debtService: 95000000,
+            haircut: 20,
+            merchants: 8500,
+            successRate: 96.5,
+            uptime: 99.7,
+            fraudRate: 0.04
+        }
+    )
+
+];
+
+let cases = structuredClone(defaultCases);
+
+let activeCase = 0;
+
+let currentPage = "dashboard";
+
+
+/* =====================================================
+   UTILITY FUNCTIONS
+===================================================== */
+
+function getCase() {
+    return cases[activeCase];
+}
+
+function formatNumber(value) {
+
+    if (!Number.isFinite(value)) {
+        return "Not calculable";
+    }
+
+    return new Intl.NumberFormat("en-NG", {
+        maximumFractionDigits: 0
+    }).format(value);
+}
+
+function formatMoney(value) {
+    return "₦" + formatNumber(value);
+}
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]
+    );
+}
+
+function metric(label, value, description = "") {
+
+    return `
+        <div class="card">
+
+            <div class="metric-label">
+                ${label}
+            </div>
+
+            <div class="metric-value">
+                ${value}
+            </div>
+
+            <div class="note">
+                ${description}
+            </div>
+
+        </div>
+    `;
+}
+
+function badge(status) {
+
+    let style = "neutral";
+
+    if (
+        status.includes("BLOCKED") ||
+        status.includes("RESTRUCTURE") ||
+        status.includes("STOP")
+    ) {
+        style = "bad";
+    }
+
+    if (
+        status.includes("CLEAR") ||
+        status.includes("READY") ||
+        status.includes("REFER")
+    ) {
+        style = "good";
+    }
+
+    return `
+        <span class="badge ${style}">
+            ${escapeHTML(status)}
+        </span>
+    `;
+}
+
+function inputField(label, key, value, type = "number") {
+
+    return `
+        <div class="field">
+
+            <label>${escapeHTML(label)}</label>
+
+            <input
+                type="${type}"
+                data-field="${escapeHTML(key)}"
+                ${type === "number" ? 'min="0" step="any"' : ""}
+                value="${escapeHTML(value ?? "")}"
+            >
+
+        </div>
+    `;
+}
+
+
+/* =====================================================
+   FINANCIAL CALCULATION ENGINE
+===================================================== */
+
+function calculateFinancials(application) {
+
+    const f = application.financials;
+
+    let baseCoverage = null;
+
+    let stressedCoverage = null;
+
+    if (application.pathway === "aggregator") {
+
+        if (f.debtService > 0) {
+
+            baseCoverage =
+                f.cfads / f.debtService;
+
+            stressedCoverage =
+                (
+                    f.cfads *
+                    (1 - f.haircut / 100)
+                ) / f.debtService;
+        }
+    }
+
+    if (application.pathway === "lender") {
+
+        const earnings =
+            f.income -
+            f.losses -
+            f.costs;
+
+        const stressedEarnings =
+            f.income -
+            (
+                f.losses *
+                (1 + f.lossUplift / 100)
+            ) -
+            f.costs;
+
+        if (f.debtService > 0) {
+
+            baseCoverage =
+                earnings / f.debtService;
+
+            stressedCoverage =
+                stressedEarnings / f.debtService;
+        }
+    }
+
+    if (application.pathway === "payments") {
+
+        if (f.debtService > 0) {
+
+            baseCoverage =
+                f.cfads / f.debtService;
+
+            stressedCoverage =
+                (
+                    f.cfads *
+                    (1 - f.haircut / 100)
+                ) / f.debtService;
+        }
+    }
+
+    return {
+        baseCoverage,
+        stressedCoverage
+    };
+}
+
+
+/* =====================================================
+   ELIGIBILITY ENGINE
+===================================================== */
+
+function calculateEligibility(application) {
+
+    if (
+        application.eligibility.includes("No")
+    ) {
+        return "BLOCKED";
+    }
+
+    if (
+        application.eligibility.every(
+            value => value === "Yes"
+        )
+    ) {
+        return "CLEAR FOR ASSESSMENT";
+    }
+
+    return "PENDING";
+}
+
+
+/* =====================================================
+   RISK ASSESSMENT ENGINE
+===================================================== */
+
+function calculateRisk(application) {
+
+    const verifiedCount =
+        application.riskEvidence.filter(
+            value => value === "Verified"
+        ).length;
+
+    const evidenceCoverage =
+        verifiedCount / riskDimensions.length;
+
+    let weightedScore = null;
+
+    if (verifiedCount === riskDimensions.length) {
+
+        weightedScore = 0;
+
+        application.riskRatings.forEach(
+            (rating, index) => {
+
+                weightedScore +=
+                    Number(rating) *
+                    riskWeights[index];
+
+            }
+        );
+    }
+
+    return {
+        evidenceCoverage,
+        weightedScore
+    };
+}
+
+
+/* =====================================================
+   DECISION ROUTING ENGINE
+===================================================== */
+
+function calculateDecision(application) {
+
+    const financial =
+        calculateFinancials(application);
+
+    const eligibility =
+        calculateEligibility(application);
+
+    const risk =
+        calculateRisk(application);
+
+    const evidenceComplete =
+        application.pathwayEvidence.every(
+            value => value === "Yes"
+        );
+
+    const diligenceComplete =
+        application.diligence.every(
+            value => value === "Yes"
+        );
+
+    let financialStatus;
+
+    if (
+        financial.stressedCoverage === null
+    ) {
+
+        financialStatus =
+            "CASH-FLOW PROJECTION REQUIRED";
+
+    } else if (
+        financial.stressedCoverage < 1
+    ) {
+
+        financialStatus =
+            "RESTRUCTURE / ALTERNATIVE";
+
+    } else if (evidenceComplete) {
+
+        financialStatus =
+            "READY FOR INDEPENDENT REVIEW";
+
+    } else {
+
+        financialStatus =
+            "PROMISING - VERIFY EVIDENCE";
+    }
+
+    let routing;
+
+    if (
+        eligibility !== "CLEAR FOR ASSESSMENT"
+    ) {
+
+        routing =
+            "STOP / PENDING ELIGIBILITY";
+
+    } else if (
+        financial.stressedCoverage === null
+    ) {
+
+        routing =
+            "CASH-FLOW PROJECTION REQUIRED";
+
+    } else if (
+        financial.stressedCoverage < 1
+    ) {
+
+        routing =
+            "RESTRUCTURE / ALTERNATIVE";
+
+    } else if (
+        !evidenceComplete ||
+        risk.evidenceCoverage < 1
+    ) {
+
+        routing =
+            "EVIDENCE VERIFICATION REQUIRED";
+
+    } else if (!diligenceComplete) {
+
+        routing =
+            "STRUCTURING / DUE DILIGENCE OUTSTANDING";
+
+    } else {
+
+        routing =
+            "REFER FOR INDEPENDENT CREDIT REVIEW";
+    }
+
+    return {
+        ...financial,
+        ...risk,
+        eligibility,
+        financialStatus,
+        routing
+    };
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function renderNavigation() {
+
+    const navigation =
+        document.getElementById("navigation");
+
+    navigation.innerHTML =
+        Object.entries(pages).map(
+            ([key, label]) => {
+
+                return `
+                    <button type="button"
+                        class="${currentPage === key ? "active" : ""}"
+                        aria-current="${currentPage === key ? "page" : "false"}"
+                        data-page="${key}"
+                    >
+                        ${label}
+                    </button>
+                `;
+
+            }
+        ).join("");
+}
+
+
+/* =====================================================
+   PORTFOLIO DASHBOARD
+===================================================== */
+
+function renderDashboard() {
+
+    const totalFunding =
+        cases.reduce(
+            (total, application) =>
+                total + Number(application.amount),
+            0
+        );
+
+    const eligibilityCleared =
+        cases.filter(
+            application =>
+                calculateEligibility(application) ===
+                "CLEAR FOR ASSESSMENT"
+        ).length;
+
+    const restructuringCases =
+        cases.filter(application => {
+
+            const result =
+                calculateFinancials(application);
+
+            return (
+                result.stressedCoverage !== null &&
+                result.stressedCoverage < 1
+            );
+
+        }).length;
+
+    return `
+
+        <div class="grid">
+
+            ${metric(
+                "Applications",
+                cases.length,
+                "Assessment scenarios"
+            )}
+
+            ${metric(
+                "Illustrative Funding",
+                formatMoney(totalFunding),
+                "Not committed financing"
+            )}
+
+            ${metric(
+                "Restructuring Indicators",
+                restructuringCases,
+                "Stressed coverage below 1.0x"
+            )}
+
+            ${metric(
+                "Eligibility Cleared",
+                eligibilityCleared,
+                "Not credit approvals"
+            )}
+
+        </div>
+
+        <div class="section">
+
+            <h3>Assessment Applications</h3>
+
+            <div class="three-columns">
+
+                ${cases.map(
+                    (application, index) => {
+
+                        const result =
+                            calculateDecision(application);
+
+                        return `
+
+                            <button
+                                class="case-button"
+                                data-case="${index}"
+                            >
+
+                                <div class="note">
+                                    ${escapeHTML(
+                                        pathways[application.pathway]
+                                    )}
+                                </div>
+
+                                <strong>
+                                    ${escapeHTML(application.name)}
+                                </strong>
+
+                                <p>
+                                    ${formatMoney(application.amount)}
+                                </p>
+
+                                <p class="note">
+                                    Stressed coverage:
+                                    ${
+                                        result.stressedCoverage === null
+                                        ? "Not calculable"
+                                        : result.stressedCoverage.toFixed(2) + "x"
+                                    }
+                                </p>
+
+                                ${badge(result.financialStatus)}
+
+                                <p class="note">
+                                    Open assessment →
+                                </p>
+
+                            </button>
+
+                        `;
+
+                    }
+                ).join("")}
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+/* =====================================================
+   APPLICANT PROFILE
+===================================================== */
+
+function renderProfile() {
+
+    const application = getCase();
+
+    return `
+
+        <div class="card">
+
+            <h3>Applicant Information</h3>
+
+            <div class="fields">
+
+                ${inputField(
+                    "Applicant Name",
+                    "name",
+                    application.name,
+                    "text"
+                )}
+
+                ${inputField(
+                    "Application ID",
+                    "id",
+                    application.id,
+                    "text"
+                )}
+
+                ${inputField(
+                    "Requested Facility (NGN)",
+                    "amount",
+                    application.amount
+                )}
+
+                ${inputField(
+                    "Operating History (Years)",
+                    "history",
+                    application.history
+                )}
+
+                ${inputField(
+                    "Business Sector",
+                    "sector",
+                    application.sector,
+                    "text"
+                )}
+
+                ${inputField(
+                    "Purpose of Financing",
+                    "purpose",
+                    application.purpose,
+                    "text"
+                )}
+
+                <div class="field">
+
+                    <label>
+                        Assessment Pathway
+                    </label>
+
+                    <select data-field="pathway">
+
+                        ${Object.entries(pathways).map(
+                            ([key, label]) => `
+
+                                <option
+                                    value="${key}"
+                                    ${
+                                        application.pathway === key
+                                        ? "selected"
+                                        : ""
+                                    }
+                                >
+                                    ${label}
+                                </option>
+
+                            `
+                        ).join("")}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card section">
+
+            <h3>Analyst Notes</h3>
+
+            <div class="field">
+
+                <textarea data-field="notes">${
+                    escapeHTML(application.notes)
+                }</textarea>
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+/* =====================================================
+   CHECKLIST RENDERER
+===================================================== */
+
+function renderChecklist(
+    labels,
+    values,
+    field,
+    options
+) {
+
+    return labels.map(
+        (label, index) => `
+
+            <div class="row">
+
+                <div>
+                    ${escapeHTML(label)}
+                </div>
+
+                <select
+                    data-array="${field}"
+                    data-index="${index}"
+                >
+
+                    ${options.map(
+                        option => `
+
+                            <option
+                                ${
+                                    values[index] === option
+                                    ? "selected"
+                                    : ""
+                                }
+                            >
+                                ${option}
+                            </option>
+
+                        `
+                    ).join("")}
+
+                </select>
+
+            </div>
+
+        `
+    ).join("");
+}
+
+
+/* =====================================================
+   ELIGIBILITY MODULE
+===================================================== */
+
+function renderEligibility() {
+
+    const application = getCase();
+
+    const status =
+        calculateEligibility(application);
+
+    const completed =
+        application.eligibility.filter(
+            value => value === "Yes"
+        ).length;
+
+    return `
+
+        <div class="grid">
+
+            ${metric(
+                "Eligibility Status",
+                badge(status)
+            )}
+
+            ${metric(
+                "Completed Checks",
+                completed + " / 7"
+            )}
+
+            ${metric(
+                "Blocked Checks",
+                application.eligibility.filter(
+                    value => value === "No"
+                ).length
+            )}
+
+            ${metric(
+                "Pending Checks",
+                application.eligibility.filter(
+                    value => value === "Pending"
+                ).length
+            )}
+
+        </div>
+
+        <div class="card section">
+
+            <h3>Mandatory Eligibility Assessment</h3>
+
+            ${renderChecklist(
+                eligibilityChecks,
+                application.eligibility,
+                "eligibility",
+                ["Pending", "Yes", "No"]
+            )}
+
+        </div>
+
+        <div class="warning">
+            All mandatory eligibility requirements must
+            be independently verified before proceeding
+            to formal credit review.
+        </div>
+
+    `;
+}
+
+
+/* =====================================================
+   FINANCIAL ASSESSMENT MODULE
+===================================================== */
+
+const financialFields = {
+
+    aggregator: [
+        ["Projected CFADS (NGN)", "cfads"],
+        ["Annual Debt Service (NGN)", "debtService"],
+        ["Downside CFADS Haircut (%)", "haircut"],
+        ["Farmer Cohort", "farmers"]
+    ],
+
+    lender: [
+        ["Gross Loan Book (NGN)", "loanBook"],
+        ["PAR30 (%)", "par30"],
+        ["NPL90 (%)", "npl90"],
+        ["Annual Income (NGN)", "income"],
+        ["Expected Credit Losses (NGN)", "losses"],
+        ["Funding and Operating Costs (NGN)", "costs"],
+        ["Annual Debt Service (NGN)", "debtService"],
+        ["Downside Loss Uplift (%)", "lossUplift"]
+    ],
+
+    payments: [
+        ["Gross Payment Volume (NGN)", "paymentVolume"],
+        ["Annual Fee Revenue (NGN)", "feeRevenue"],
+        ["Corporate CFADS (NGN)", "cfads"],
+        ["Annual Debt Service (NGN)", "debtService"],
+        ["Downside CFADS Haircut (%)", "haircut"],
+        ["Active MSME Merchants", "merchants"],
+        ["Payment Success Rate (%)", "successRate"],
+        ["Platform Uptime (%)", "uptime"],
+        ["Fraud Loss Rate (%)", "fraudRate"]
+    ]
+
+};
+
+function renderFinancial() {
+
+    const application = getCase();
+
+    const result =
+        calculateDecision(application);
+
+    const fields =
+        financialFields[application.pathway];
+
+    return `
+
+        <div class="grid">
+
+            ${metric(
+                "Requested Facility",
+                formatMoney(application.amount)
+            )}
+
+            ${metric(
+                "Base Coverage",
+                result.baseCoverage === null
+                    ? "Not calculable"
+                    : result.baseCoverage.toFixed(2) + "x"
+            )}
+
+            ${metric(
+                "Stressed Coverage",
+                result.stressedCoverage === null
+                    ? "Not calculable"
+                    : result.stressedCoverage.toFixed(2) + "x"
+            )}
+
+            ${metric(
+                "Assessment Status",
+                badge(result.financialStatus)
+            )}
+
+        </div>
+
+        <div class="two-columns">
+
+            <div class="card">
+
+                <h3>Financial Assumptions</h3>
+
+                <div class="fields">
+
+                    ${fields.map(
+                        ([label, key]) =>
+
+                            inputField(
+                                label,
+                                "financials." + key,
+                                application.financials[key]
+                            )
+
+                    ).join("")}
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Business Model Evidence</h3>
+
+                ${renderChecklist(
+                    pathwayChecks[application.pathway],
+                    application.pathwayEvidence,
+                    "pathwayEvidence",
+                    ["Pending", "Yes", "No"]
+                )}
+
+                <div class="warning">
+
+                    ${
+                        result.stressedCoverage === null
+                        ? "Reliable cash-flow and debt-service inputs are required."
+                        : result.stressedCoverage < 1
+                        ? "Stressed repayment coverage is below the illustrative 1.0x threshold. Review debt sizing or alternative financing."
+                        : "Repayment coverage passes the illustrative threshold. Independent evidence verification is still required."
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+/* =====================================================
+   RISK360 MODULE
+===================================================== */
+
+function renderRisk() {
+
+    const application = getCase();
+
+    const result =
+        calculateRisk(application);
+
+    return `
+
+        <div class="grid">
+
+            ${metric(
+                "Evidence Coverage",
+                Math.round(
+                    result.evidenceCoverage * 100
+                ) + "%"
+            )}
+
+            ${metric(
+                "Provisional Risk Indicator",
+                result.weightedScore === null
+                    ? "Incomplete"
+                    : result.weightedScore.toFixed(2) + " / 5"
+            )}
+
+            ${metric(
+                "Verified Dimensions",
+                application.riskEvidence.filter(
+                    value => value === "Verified"
+                ).length + " / 5"
+            )}
+
+            ${metric(
+                "Eligibility",
+                badge(
+                    calculateEligibility(application)
+                )
+            )}
+
+        </div>
+
+        <div class="card section">
+
+            <h3>Risk Assessment Dimensions</h3>
+
+            <div style="overflow-x:auto">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Risk Dimension</th>
+                            <th>Weight</th>
+                            <th>Rating</th>
+                            <th>Evidence</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        ${riskDimensions.map(
+                            (dimension, index) => `
+
+                                <tr>
+
+                                    <td>
+                                        ${dimension}
+                                    </td>
+
+                                    <td>
+                                        ${riskWeights[index] * 100}%
+                                    </td>
+
+                                    <td>
+
+                                        <select
+                                            data-array="riskRatings"
+                                            data-index="${index}"
+                                        >
+
+                                            ${[1, 2, 3, 4, 5].map(
+                                                rating => `
+
+                                                    <option
+                                                        ${
+                                                            application.riskRatings[index] === rating
+                                                            ? "selected"
+                                                            : ""
+                                                        }
+                                                    >
+                                                        ${rating}
+                                                    </option>
+
+                                                `
+                                            ).join("")}
+
+                                        </select>
+
+                                    </td>
+
+                                    <td>
+
+                                        <select
+                                            data-array="riskEvidence"
+                                            data-index="${index}"
+                                        >
+
+                                            ${[
+                                                "Pending",
+                                                "Verified",
+                                                "Unverified"
+                                            ].map(
+                                                value => `
+
+                                                    <option
+                                                        ${
+                                                            application.riskEvidence[index] === value
+                                                            ? "selected"
+                                                            : ""
+                                                        }
+                                                    >
+                                                        ${value}
+                                                    </option>
+
+                                                `
+                                            ).join("")}
+
+                                        </select>
+
+                                    </td>
+
+                                </tr>
+
+                            `
+                        ).join("")}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="note">
+                Risk indicators are illustrative.
+                They are not approved DBN credit grades.
+                All supporting evidence requires independent validation.
+            </p>
+
+        </div>
+
+    `;
+}
+
+
+/* =====================================================
+   IMPACT360 MODULE
+===================================================== */
+
+function renderImpact() {
+
+    const application = getCase();
+
+    const impact = application.impact;
+
+    const impactGroup = application.id === "PM-001" ? "Merchants" : "Farmers";
+
+    const potentialAdditionalReach =
+        Math.max(
+            0,
+            impact.target -
+            impact.baseline -
+            impact.withoutIntervention
+        );
+
+    const verifiedReach =
+        impact.verification === "Verified"
+        ? Math.min(
+            potentialAdditionalReach,
+            Math.max(
+                0,
+                impact.observed - impact.baseline
+            )
+        )
+        : 0;
+
+    return `
+
+        <div class="grid">
+
+            ${metric(
+                "Baseline Reach",
+                formatNumber(impact.baseline)
+            )}
+
+            ${metric(
+                "Target Reach",
+                formatNumber(impact.target)
+            )}
+
+            ${metric(
+                "Potential Additional Reach",
+                formatNumber(potentialAdditionalReach)
+            )}
+
+            ${metric(
+                "Verified Attributable Reach",
+                formatNumber(verifiedReach)
+            )}
+
+        </div>
+
+        <div class="card section">
+
+            <h3>Development Impact Assessment</h3>
+
+            <div class="fields">
+
+                ${inputField(
+                    `Baseline MSMEs / ${impactGroup}`,
+                    "impact.baseline",
+                    impact.baseline
+                )}
+
+                ${inputField(
+                    `Target MSMEs / ${impactGroup}`,
+                    "impact.target",
+                    impact.target
+                )}
+
+                ${inputField(
+                    `Observed MSMEs / ${impactGroup}`,
+                    "impact.observed",
+                    impact.observed
+                )}
+
+                ${inputField(
+                    "Without-Intervention Expansion",
+                    "impact.withoutIntervention",
+                    impact.withoutIntervention
+                )}
+
+                <div class="field">
+
+                    <label>
+                        Impact Verification
+                    </label>
+
+                    <select data-field="impact.verification">
+
+                        ${[
+                            "Pending",
+                            "Verified",
+                            "Unverified"
+                        ].map(
+                            value => `
+
+                                <option
+                                    ${
+                                        impact.verification === value
+                                        ? "selected"
+                                        : ""
+                                    }
+                                >
+                                    ${value}
+                                </option>
+
+                            `
+                        ).join("")}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p class="note">
+                Development impact should be independently
+                supported by beneficiary data, baselines,
+                attribution methodology and evidence.
+                Impact does not override credit eligibility.
+            </p>
+
+        </div>
+
+    `;
+}
+
+
+
+/* =====================================================
+   IMPACT EVIDENCE & TRACE | sourced from workbook
+===================================================== */
+/* MSME Outcome Evidence Chain — editable cells
+   Row layout: [dimension, baseline, target, observed, verified?, indicative incremental, evidence] */
+function outcomeIncremental(r) {
+    // Verified rows count the observed uplift (capped at target); otherwise the indicative target uplift.
+    const isVerified = String(r[4]).trim().toLowerCase() === "verified";
+    return isVerified
+        ? Math.max(0, Math.min(r[3], r[2]) - r[1])
+        : Math.max(0, r[2] - r[1]);
+}
+
+  // Use the unique active MSME cohort only; subgroup rows overlap and must not be summed.
+  function interventionReach(application) {
+      const lead = application.outcomeRows && application.outcomeRows[0];
+      const baseline = lead ? Number(lead[1]) : 0;
+      const target = lead ? Number(lead[2]) : 0;
+      const withoutDBN = Number(application.withoutDBNExpansion ?? 1200);
+      const proposed = Math.max(0, target - baseline);
+      return { proposed, withoutDBN, incremental: Math.max(0, proposed - withoutDBN) };
+  }
+  function refreshInterventionReach() {
+      const reach = interventionReach(getCase());
+      const proposed = document.getElementById("withDBNExpansion");
+      const incremental = document.getElementById("potentialIncrementalReach");
+      if (proposed) proposed.textContent = formatNumber(reach.proposed) + " MSMEs";
+      if (incremental) incremental.textContent = formatNumber(reach.incremental) + " MSMEs";
+  }
+function outcomeStatusKey(status) {
+    const s = String(status).trim().toLowerCase();
+    return s === "verified" ? "verified" : s === "pending" || s === "" ? "pending" : "other";
+}
+
+function outcomeChainNote(rows) {
+    const lead = rows[0];
+    const isVerified = String(lead[4]).trim().toLowerCase() === "verified";
+    const incremental = outcomeIncremental(lead);
+    return `Verified incremental active MSMEs: <strong>${formatNumber(isVerified ? incremental : 0)}</strong>. Potential attributable reach (unverified): <strong>${formatNumber(isVerified ? 0 : incremental)}</strong>.`;
+}
+
+/* Write a recalculated value into a cell and briefly highlight it if it changed. */
+function setDerivedCell(out, formatted) {
+    if (out.textContent === formatted) return;
+    out.textContent = formatted;
+    out.classList.remove("oc-flash");
+    void out.offsetWidth; // restart the highlight animation
+    out.classList.add("oc-flash");
+}
+
+/* Impact360 | Impact Baseline & Pilot Targets — editable cells
+   Row layout: [metric, baseline, proposed target, change] */
+function impactTargetsNote(rows) {
+    const [, baseline, target] = rows[0];
+    const change = target - baseline;
+    const growth = baseline > 0 ? ((change / baseline) * 100).toFixed(2) + "%" : "Not calculable";
+    return `Illustrative active MSME growth: <strong>${growth}</strong> (${formatNumber(change)} ÷ ${formatNumber(baseline)}).`;
+}
+
+document.getElementById("content").addEventListener("input", event => {
+    const cell = event.target.closest("#impactTargetsBody [data-it-col]");
+    if (!cell) return;
+    const rows = getCase().impactTargets;
+    const row = rows[Number(cell.parentElement.dataset.itRow)];
+    const text = cell.textContent.trim();
+    const value = Number(text.replace(/,/g, ""));
+    if (text === "" || !Number.isFinite(value) || value < 0) return; // ignore until it's a valid number
+    row[Number(cell.dataset.itCol)] = Math.round(value);
+    row[3] = row[2] - row[1];
+    setDerivedCell(cell.parentElement.querySelector('[data-it-col="3"]'), formatNumber(row[3]));
+    document.getElementById("impactTargetsNote").innerHTML = impactTargetsNote(rows);
+});
+
+document.getElementById("content").addEventListener("input", event => {
+    const cell = event.target.closest("#outcomeChainBody [data-oc-col]");
+    if (!cell) return;
+    const rows = getCase().outcomeRows;
+    const row = rows[Number(cell.parentElement.dataset.ocRow)];
+    const col = Number(cell.dataset.ocCol);
+    const text = cell.textContent.trim();
+
+          if (col === 4) return; // Status is managed by the dropdown change handler.
+      const value = Number(text.replace(/,/g, ""));
+      if (text === "" || !Number.isFinite(value) || value < 0) return;
+      row[col] = Math.round(value);
+row[5] = outcomeIncremental(row);
+    setDerivedCell(cell.parentElement.querySelector('[data-oc-col="5"]'), formatNumber(row[5]));
+    document.getElementById("outcomeChainNote").innerHTML = outcomeChainNote(rows);
+      refreshInterventionReach();
+});
+document.getElementById("content").addEventListener("keydown", event => {
+    if (event.key === "Enter" && event.target.closest("#outcomeChainBody [data-oc-col], #impactTargetsBody [data-it-col]")) {
+        event.preventDefault();
+        event.target.blur();
+    }
+});
+document.getElementById("content").addEventListener("focusout", event => {
+    const cell = event.target.closest("#impactTargetsBody [data-it-col]");
+    if (!cell) return;
+    const row = getCase().impactTargets[Number(cell.parentElement.dataset.itRow)];
+    cell.textContent = formatNumber(row[Number(cell.dataset.itCol)]);
+});
+document.getElementById("content").addEventListener("focusout", event => {
+    const cell = event.target.closest("#outcomeChainBody [data-oc-col]");
+    if (!cell) return;
+    const row = getCase().outcomeRows[Number(cell.parentElement.dataset.ocRow)];
+    const col = Number(cell.dataset.ocCol);
+    // Tidy the cell back to its stored value (re-adds thousands separators, undoes invalid input).
+    if (col !== 4) cell.textContent = formatNumber(row[col]);
+});
+
+function renderImpactEvidence() {
+    const application = getCase();
+    const impact = application.impact;
+    const potentialAdditionalReach = Math.max(0, impact.target - impact.baseline - impact.withoutIntervention);
+    const verifiedReach = impact.verification === "Verified"
+        ? Math.min(potentialAdditionalReach, Math.max(0, impact.observed - impact.baseline)) : 0;
+
+    const outcomeRows = application.outcomeRows || (application.outcomeRows = [
+        ["Unique active MSME merchants",8500,11000,0,"Pending",0,"Unique IDs / cohort evidence needed"],
+        ["Women-led merchants",1800,2600,0,"Pending",0,"Unique IDs / cohort evidence needed"],
+        ["Youth-led merchants",2100,3000,0,"Pending",0,"Unique IDs / cohort evidence needed"],
+        ["Merchants with usable digital records",5000,8000,0,"Pending",0,"Unique IDs / cohort evidence needed"],
+        ["Merchants with improved settlement speed",0,2000,0,"Pending",0,"Unique IDs / cohort evidence needed"],
+        ["Merchants accessing new markets",0,600,0,"Pending",0,"Unique IDs / cohort evidence needed"],
+        ["Merchants using records for credit application",0,300,0,"Pending",0,"Unique IDs / cohort evidence needed"]
+    ]);
+    outcomeRows.forEach(r => { r[5] = outcomeIncremental(r); });
+          const intervention = interventionReach(application);
+const impactTargets = application.impactTargets || (application.impactTargets = [["Active MSME merchants",8500,11000,2500],["Women-led MSME merchants",1800,2600,800],["Youth-led MSME merchants",2100,3000,900],["Merchants with verified digital records",5000,8000,3000],["Merchants with faster reconciliation",0,2000,2000]]);
+    const matrix = [
+        ["MSME reach","10,013","Unique eligible MSME borrowers","8,500"],
+        ["Primary service","Inputs / offtake","MSME credit","Payment acceptance"],
+        ["Verified output","Input / sale records","Loan disbursement records","Active merchant transactions"],
+        ["Outcome","Income / market access","Access to finance / repeat use","Settlement / productivity"],
+        ["Additionality test","New farmer / market access","First-time or incremental MSME credit","Incremental verified merchants"],
+        ["Attribution rule","Only cohort attributable to DBN","Only funded eligible portfolio","Do not count entire merchant base"]
+    ];
+    return `
+      <div class="status-callout"><strong>Attribution status: UNVERIFIED.</strong> The workbook values below are fictional prototype inputs and proposed targets—not verified outcomes or DBN policy. Gross payment volume and total platform merchants are not development impact.</div>
+      <div class="grid">
+        ${metric("Current case baseline", formatNumber(impact.baseline), "Impact360 input")}
+        ${metric("Current case target", formatNumber(impact.target), "Proposed, not verified")}
+        ${metric("Potential additional reach", formatNumber(potentialAdditionalReach), "Target − baseline − without-intervention")}
+        ${metric("Verified attributable reach", formatNumber(verifiedReach), impact.verification + " evidence status")}
+      </div>
+      <div class="impact-tabs" role="tablist" aria-label="Impact evidence views">
+        <button type="button" class="active" role="tab" aria-selected="true" data-impact-tab="trace">ImpactTrace</button>
+        <button type="button" role="tab" aria-selected="false" data-impact-tab="targets">Impact360</button>
+        <button type="button" role="tab" aria-selected="false" data-impact-tab="matrix">Impact Matrix</button>
+      </div>
+      <section class="impact-panel" data-impact-panel="trace">
+        <div class="section card"><h3>Intervention & Additionality</h3>
+          <div class="table-wrap"><table><tbody>
+            <tr><th>Proposed DBN intervention</th><td>Corporate infrastructure financing</td></tr>
+            <tr><th>Intervention amount</th><td>₦750,000,000</td></tr>
+            <tr><th>Purpose / financed activity</th><td>New merchant onboarding and reliability upgrades</td></tr>
+            <tr><th>Without-DBN baseline expansion</th><td><label class="note" for="withoutDBNExpansion">Counterfactual MSMEs </label><input id="withoutDBNExpansion" type="number" min="0" step="1" value="${intervention.withoutDBN}" style="width:115px;padding:7px;border:1px solid #cbd9df;border-radius:6px" aria-label="Without-DBN baseline expansion in MSMEs"></td></tr>
+              <tr><th>With-DBN proposed expansion</th><td><strong id="withDBNExpansion" aria-live="polite">${formatNumber(intervention.proposed)} MSMEs</strong> <span class="note">(unique active MSME target minus baseline)</span></td></tr>
+              <tr><th>Potential incremental reach</th><td><strong id="potentialIncrementalReach" aria-live="polite">${formatNumber(intervention.incremental)} MSMEs</strong> <span class="note">(proposed expansion minus without-DBN expansion; floor 0)</span></td></tr>
+            <tr><th>Attribution evidence</th><td>Pending — validate investment plan and cohort comparison</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="section card"><h3>MSME Outcome Evidence Chain</h3><div class="table-wrap"><table class="oc-table">
+          <thead><tr><th>Outcome dimension</th><th>Baseline</th><th>Target</th><th>Observed</th><th>Verified?</th><th>Indicative incremental</th><th>Evidence / source</th></tr></thead>
+          <tbody id="outcomeChainBody">${outcomeRows.map((r,row)=>`<tr data-oc-row="${row}">${r.map((v,i)=>i===4 ? `<td data-status="${outcomeStatusKey(v)}"><select class="oc-status-select" data-oc-status="${row}" aria-label="Verification status for ${escapeHTML(r[0])}">${["Pending","Verified","Unverified"].map(option=>`<option value="${option}" ${String(v).toLowerCase()===option.toLowerCase()?"selected":""}>${option}</option>`).join("")}</select></td>` : `<td${i>=1&&i<=3?` contenteditable="true" spellcheck="false" title="Click to edit" data-oc-col="${i}"`:i===5?' data-oc-col="5"':''}>${i>0&&i<6&&typeof v==='number'?formatNumber(v):escapeHTML(String(v))}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table></div><p class="note" id="outcomeChainNote">${outcomeChainNote(outcomeRows)}</p></div>
+      </section>
+      <section class="impact-panel" data-impact-panel="targets" hidden>
+        <div class="section card"><h3>Impact Baseline & Pilot Targets</h3><div class="table-wrap"><table class="oc-table">
+        <thead><tr><th>Metric</th><th>Baseline</th><th>Proposed target</th><th>Change</th></tr></thead><tbody id="impactTargetsBody">
+        ${impactTargets.map((r,row)=>`<tr data-it-row="${row}"><td>${escapeHTML(r[0])}</td><td contenteditable="true" spellcheck="false" title="Click to edit" data-it-col="1">${formatNumber(r[1])}</td><td contenteditable="true" spellcheck="false" title="Click to edit" data-it-col="2">${formatNumber(r[2])}</td><td class="oc-derived" data-it-col="3">${formatNumber(r[3])}</td></tr>`).join("")}
+        </tbody></table></div><p class="note" id="impactTargetsNote">${impactTargetsNote(impactTargets)}</p></div>
+        <div class="section card"><h3>Measurement Controls</h3><ul class="integrity-list"><li>Evidence baselines; do not assume them.</li><li>Treat targets as aspirations, not approved projections.</li><li>Avoid double-counting MSMEs across platforms or facilities.</li><li>Define jobs and additionality methodologies before reporting.</li><li>Record source, reporting frequency and accountable data owner.</li></ul></div>
+      </section>
+      <section class="impact-panel" data-impact-panel="matrix" hidden>
+        <div class="section card"><h3>Impact Matrix | Three Distinct MSME Value Chains</h3><div class="table-wrap"><table>
+        <thead><tr><th>Impact lens</th><th>Aggregator</th><th>Digital lender</th><th>Payment rails</th></tr></thead>
+        <tbody>${matrix.map(r=>`<tr>${r.map(v=>`<td>${escapeHTML(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+        <p class="note">Outputs are not the same as verified outcomes. Apply the pathway-specific additionality test and attribution rule before reporting impact.</p></div>
+      </section>`;
+}
+
+
+/* =====================================================
+   STRUCTURE360 MODULE
+===================================================== */
+
+function renderStructure() {
+
+    const application = getCase();
+
+    const result =
+        calculateDecision(application);
+
+    const products = {
+
+        aggregator:
+            "Seasonal Working Capital / Receivables Financing",
+
+        lender:
+            "Wholesale Loan Book Financing / Guarantee",
+
+        payments:
+            "Infrastructure Term Financing / Non-Debt Partnership"
+
+    };
+
+    return `
+
+        <div class="grid">
+
+            ${metric(
+                "Eligibility",
+                badge(result.eligibility)
+            )}
+
+            ${metric(
+                "Risk Evidence",
+                Math.round(
+                    result.evidenceCoverage * 100
+                ) + "%"
+            )}
+
+            ${metric(
+                "Indicative Product",
+                result.eligibility === "CLEAR FOR ASSESSMENT"
+                    ? escapeHTML(products[application.pathway])
+                    : "ON HOLD"
+            )}
+
+            ${metric(
+                "Decision Routing",
+                badge(result.routing)
+            )}
+
+        </div>
+
+        <div class="card section">
+
+            <h3>Financing Structure and Due Diligence</h3>
+
+            ${renderChecklist(
+                diligenceChecks,
+                application.diligence,
+                "diligence",
+                ["Pending", "Yes", "No"]
+            )}
+
+            <p class="note">
+                Financing terms, security, tenor,
+                covenants, pricing and disbursement
+                conditions require independent review
+                under applicable approved policies.
+            </p>
+
+        </div>
+
+    `;
+}
+
+
+/* =====================================================
+   DECISION360 MODULE
+===================================================== */
+
+function renderDecision() {
+
+    const application = getCase();
+
+    const result =
+        calculateDecision(application);
+
+    const actions = [];
+
+    if (
+        result.eligibility !==
+        "CLEAR FOR ASSESSMENT"
+    ) {
+
+        actions.push(
+            "Complete mandatory eligibility and compliance checks."
+        );
+    }
+
+    if (
+        result.stressedCoverage === null
+    ) {
+
+        actions.push(
+            "Obtain reliable cash-flow projections and debt-service information."
+        );
+
+    } else if (
+        result.stressedCoverage < 1
+    ) {
+
+        actions.push(
+            "Review financing structure, debt sizing or alternative instruments."
+        );
+    }
+
+    if (
+        !application.pathwayEvidence.every(
+            value => value === "Yes"
+        )
+    ) {
+
+        actions.push(
+            "Validate outstanding business-model evidence."
+        );
+    }
+
+    if (
+        result.evidenceCoverage < 1
+    ) {
+
+        actions.push(
+            "Complete risk evidence verification."
+        );
+    }
+
+    if (
+        !application.diligence.every(
+            value => value === "Yes"
+        )
+    ) {
+
+        actions.push(
+            "Complete financing structure and due-diligence requirements."
+        );
+    }
+
+    if (
+        application.impact.verification !== "Verified"
+    ) {
+
+        actions.push(
+            "Independently verify development impact and attribution."
+        );
+    }
+
+    return `
+
+        <div class="grid">
+
+            ${metric(
+                "Decision Routing",
+                badge(result.routing)
+            )}
+
+            ${metric(
+                "Financial Status",
+                badge(result.financialStatus)
+            )}
+
+            ${metric(
+                "Stressed Coverage",
+                result.stressedCoverage === null
+                    ? "Not calculable"
+                    : result.stressedCoverage.toFixed(2) + "x"
+            )}
+
+            ${metric(
+                "Risk Evidence Coverage",
+                Math.round(
+                    result.evidenceCoverage * 100
+                ) + "%"
+            )}
+
+        </div>
+
+        <div class="two-columns">
+
+            <div class="card">
+
+                <h3>Credit Assessment Summary</h3>
+
+                <div class="item">
+                    <strong>Applicant:</strong>
+                    ${escapeHTML(application.name)}
+                </div>
+
+                <div class="item">
+                    <strong>Assessment Pathway:</strong>
+                    ${escapeHTML(
+                        pathways[application.pathway]
+                    )}
+                </div>
+
+                <div class="item">
+                    <strong>Requested Facility:</strong>
+                    ${formatMoney(application.amount)}
+                </div>
+
+                <div class="item">
+                    <strong>Eligibility:</strong>
+                    ${badge(result.eligibility)}
+                </div>
+
+                <div class="item">
+                    <strong>Provisional Risk Indicator:</strong>
+                    ${
+                        result.weightedScore === null
+                        ? "Incomplete evidence"
+                        : result.weightedScore.toFixed(2) + " / 5"
+                    }
+                </div>
+
+                <div class="item">
+                    <strong>Development Impact Verification:</strong>
+                    ${escapeHTML(
+                        application.impact.verification
+                    )}
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Outstanding Actions</h3>
+
+                ${
+                    actions.length
+                    ? actions.map(
+                        (action, index) => `
+
+                            <div class="item">
+                                ${index + 1}. ${escapeHTML(action)}
+                            </div>
+
+                        `
+                    ).join("")
+                    : `
+                        <p>
+                            All entered assessment checks are complete.
+                            Refer the application for independent
+                            credit review.
+                        </p>
+                    `
+                }
+
+            </div>
+
+        </div>
+
+        <div class="warning">
+            Decision360 produces assessment routing
+            recommendations only. It does not grant
+            credit approval, sanction financing,
+            establish a formal credit grade,
+            or authorise disbursement.
+        </div>
+
+    `;
+}
+
+
+/* =====================================================
+   APPLICATION RENDERING
+===================================================== */
+
+function render() {
+
+    renderNavigation();
+
+    const application = getCase();
+
+    document.getElementById("pageTitle").textContent =
+        pages[currentPage];
+
+    document.getElementById("pageSubtitle").textContent =
+        currentPage === "dashboard"
+        ? "Portfolio overview and assessment pathways"
+        : application.id + " | " + application.name;
+
+    document.getElementById("caseSelect").innerHTML =
+        cases.map(
+            (application, index) => `
+
+                <option
+                    value="${index}"
+                    ${
+                        index === activeCase
+                        ? "selected"
+                        : ""
+                    }
+                >
+                    ${escapeHTML(application.id)}
+                    -
+                    ${escapeHTML(application.name)}
+                </option>
+
+            `
+        ).join("");
+
+    const renderers = {
+
+        dashboard: renderDashboard,
+
+        profile: renderProfile,
+
+        eligibility: renderEligibility,
+
+        financial: renderFinancial,
+
+        risk: renderRisk,
+
+        impact: renderImpact,
+
+        impactEvidence: renderImpactEvidence,
+
+        structure: renderStructure,
+
+        decision: renderDecision
+
+    };
+
+    document.getElementById("content").innerHTML =
+        renderers[currentPage]();
+}
+
+
+/* =====================================================
+   FORM UPDATE HANDLER
+===================================================== */
+
+function updateField(key, value) {
+
+    const application = getCase();
+
+    const parts = key.split(".");
+
+    if (parts.length === 1) {
+
+        if (key === "pathway") {
+
+            const template = defaultCases.find(
+                item => item.pathway === value
+            );
+
+            application.pathway = value;
+
+            application.financials =
+                structuredClone(template.financials);
+
+            application.pathwayEvidence =
+                Array(3).fill("Pending");
+
+        } else {
+
+            application[key] = value;
+        }
+
+    } else if (parts[0] === "financials") {
+
+        application.financials[parts[1]] = value;
+
+    } else if (parts[0] === "impact") {
+
+        application.impact[parts[1]] = value;
+    }
+
+    render();
+}
+
+
+/* =====================================================
+   EVENT HANDLERS
+===================================================== */
+
+document.getElementById("navigation")
+.addEventListener("click", event => {
+
+    const button =
+        event.target.closest("[data-page]");
+
+    if (!button) return;
+
+    currentPage = button.dataset.page;
+
+    render();
+});
+
+
+document.getElementById("caseSelect")
+.addEventListener("change", event => {
+
+    activeCase = Number(event.target.value);
+
+    render();
+});
+
+
+document.getElementById("content")
+.addEventListener("click", event => {
+
+    const button =
+        event.target.closest("[data-case]");
+
+    if (!button) return;
+
+    activeCase = Number(button.dataset.case);
+
+    currentPage = "financial";
+
+    render();
+});
+
+
+document.getElementById("content")
+.addEventListener("change", event => {
+
+    const element = event.target;
+
+                if (element.id === "withoutDBNExpansion") {
+          const value = Number(element.value);
+          if (!element.value.trim() || !Number.isSafeInteger(value) || value < 0) {
+              alert("Enter a valid non-negative whole number of MSMEs.");
+              element.value = interventionReach(getCase()).withoutDBN;
+              return;
+          }
+          getCase().withoutDBNExpansion = value;
+          refreshInterventionReach();
+          return;
+      }
+if (element.matches("[data-oc-status]")) {
+          const rows = getCase().outcomeRows;
+          const index = Number(element.dataset.ocStatus);
+          if (!rows || !rows[index] || !["Pending", "Verified", "Unverified"].includes(element.value)) return;
+          const row = rows[index];
+          row[4] = element.value;
+          row[5] = outcomeIncremental(row);
+          const tr = element.closest("tr");
+          tr.querySelector("[data-status]").dataset.status = outcomeStatusKey(element.value);
+          setDerivedCell(tr.querySelector('[data-oc-col="5"]'), formatNumber(row[5]));
+          document.getElementById("outcomeChainNote").innerHTML = outcomeChainNote(rows);
+      refreshInterventionReach();
+          return;
+      }
+if (element.dataset.field) {
+
+        const key = element.dataset.field;
+
+        let value = element.value;
+
+        if (element.type === "number") {
+
+            if (
+                value.trim() === "" ||
+                !Number.isFinite(Number(value)) ||
+                Number(value) < 0
+            ) {
+
+                alert(
+                    "Please enter a valid non-negative number."
+                );
+
+                render();
+
+                return;
+            }
+
+            value = Number(value);
+
+            const percentageFields = [
+                "haircut",
+                "par30",
+                "npl90",
+                "lossUplift",
+                "successRate",
+                "uptime",
+                "fraudRate"
+            ];
+
+            const fieldName = key.split(".").pop();
+
+            if (
+                percentageFields.includes(fieldName) &&
+                value > 100
+            ) {
+
+                alert(
+                    "Percentage values must be between 0 and 100."
+                );
+
+                render();
+
+                return;
+            }
+        }
+
+        updateField(key, value);
+
+    } else if (element.dataset.array) {
+
+        const application = getCase();
+
+        const arrayName =
+            element.dataset.array;
+
+        const index =
+            Number(element.dataset.index);
+
+        let value = element.value;
+
+        if (arrayName === "riskRatings") {
+            value = Number(value);
+        }
+
+        application[arrayName][index] = value;
+
+        render();
+    }
+});
+
+
+
+
+function activateImpactTab(tab) {
+    const root = document.getElementById("content");
+    root.querySelectorAll("[data-impact-tab]").forEach(button => {
+        const selected = button === tab;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-selected", String(selected));
+        button.tabIndex = selected ? 0 : -1;
+    });
+    root.querySelectorAll("[data-impact-panel]").forEach(panel => {
+        panel.hidden = panel.dataset.impactPanel !== tab.dataset.impactTab;
+    });
+}
+document.getElementById("content").addEventListener("click", event => {
+    const tab = event.target.closest("[data-impact-tab]");
+    if (tab) activateImpactTab(tab);
+});
+document.getElementById("content").addEventListener("keydown", event => {
+    const tab = event.target.closest("[data-impact-tab]");
+    if (!tab) return;
+    const tabs = Array.from(document.querySelectorAll("[data-impact-tab]"));
+    const index = tabs.indexOf(tab);
+    let next = index;
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    tabs[next].focus();
+    activateImpactTab(tabs[next]);
+});
+
+
+/* =====================================================
+   NEW APPLICATION
+===================================================== */
+
+document.getElementById("newCase")
+.addEventListener("click", () => {
+
+    const name = prompt(
+        "Enter applicant or venture name:"
+    );
+
+    if (!name || !name.trim()) {
+        return;
+    }
+
+    const application = createCase(
+        "NEW-" + Date.now().toString().slice(-6),
+        name.trim(),
+        "payments",
+        0,
+        {
+            paymentVolume: 0,
+            feeRevenue: 0,
+            cfads: 0,
+            debtService: 0,
+            haircut: 20,
+            merchants: 0,
+            successRate: 0,
+            uptime: 0,
+            fraudRate: 0
+        }
+    );
+
+    cases.push(application);
+
+    activeCase = cases.length - 1;
+
+    currentPage = "profile";
+
+    render();
+});
+
+
+/* =====================================================
+   LOCAL STORAGE
+===================================================== */
+
+document.getElementById("saveData")
+.addEventListener("click", () => {
+
+    try {
+
+        localStorage.setItem(
+            "DBN_INNOVATE360_CASES",
+            JSON.stringify(cases)
+        );
+
+        alert(
+            "Assessment records saved in this browser."
+        );
+
+    } catch (error) {
+
+        alert(
+            "Unable to save locally. Export the JSON file instead."
+        );
+    }
+});
+
+
+function loadSavedCases() {
+
+    try {
+
+        const saved = localStorage.getItem(
+            "DBN_INNOVATE360_CASES"
+        );
+
+        if (!saved) return;
+
+        const parsed = JSON.parse(saved);
+
+        if (
+            Array.isArray(parsed) &&
+            parsed.length > 0 &&
+            parsed.every(
+                item =>
+                    item &&
+                    typeof item.name === "string" &&
+                    pathways[item.pathway] &&
+                    item.financials &&
+                    Array.isArray(item.eligibility) &&
+                    item.eligibility.length === 7 &&
+                    Array.isArray(item.pathwayEvidence) &&
+                    item.pathwayEvidence.length === 3 &&
+                    Array.isArray(item.riskRatings) &&
+                    item.riskRatings.length === 5 &&
+                    Array.isArray(item.riskEvidence) &&
+                    item.riskEvidence.length === 5 &&
+                    Array.isArray(item.diligence) &&
+                    item.diligence.length === 5 &&
+                    item.impact
+            )
+        ) {
+
+            cases = parsed;
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load saved assessments.",
+            error
+        );
+    }
+}
+
+
+/* =====================================================
+   JSON EXPORT
+===================================================== */
+
+document.getElementById("exportData")
+.addEventListener("click", () => {
+
+    const payload = {
+        format: "DBN-INNOVATE360-v1",
+        exportedAt: new Date().toISOString(),
+        cases
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(payload, null, 2)],
+        {
+            type: "application/json"
+        }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+        "DBN_INNOVATE360_Assessments.json";
+
+    link.click();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 1000);
+});
+
+
+/* =====================================================
+   JSON IMPORT
+===================================================== */
+
+document.getElementById("importData")
+.addEventListener("click", () => {
+
+    document.getElementById("importFile").click();
+
+});
+
+
+document.getElementById("importFile")
+.addEventListener("change", async event => {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+
+        const text = await file.text();
+
+        const data = JSON.parse(text);
+
+        if (
+            data.format !== "DBN-INNOVATE360-v1" ||
+            !Array.isArray(data.cases) ||
+            data.cases.length === 0 ||
+            !data.cases.every(
+                item =>
+                    item &&
+                    typeof item.name === "string" &&
+                    pathways[item.pathway] &&
+                    item.financials &&
+                    Array.isArray(item.eligibility) &&
+                    item.eligibility.length === 7 &&
+                    Array.isArray(item.pathwayEvidence) &&
+                    item.pathwayEvidence.length === 3 &&
+                    Array.isArray(item.riskRatings) &&
+                    item.riskRatings.length === 5 &&
+                    Array.isArray(item.riskEvidence) &&
+                    item.riskEvidence.length === 5 &&
+                    Array.isArray(item.diligence) &&
+                    item.diligence.length === 5 &&
+                    item.impact
+            )
+        ) {
+
+            throw new Error(
+                "Invalid assessment file format."
+            );
+        }
+
+        cases = data.cases;
+
+        activeCase = 0;
+
+        currentPage = "dashboard";
+
+        render();
+
+        alert(
+            "Assessment records imported successfully."
+        );
+
+    } catch (error) {
+
+        alert(
+            "Unable to import assessment records. " +
+            error.message
+        );
+    }
+
+    event.target.value = "";
+});
+
+
+/* =====================================================
+   PRINT REPORT
+===================================================== */
+
+document.getElementById("printReport")
+.addEventListener("click", () => {
+
+    window.print();
+
+});
+
+
+/* =====================================================
+   APPLICATION INITIALISATION
+===================================================== */
+
+loadSavedCases();
+
+render();
+
+</script>
+
+</body>
+</html>
